@@ -16,6 +16,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
     return {
         title: `${category.name} articles | Market Wavegen Blog`,
         description: `${category.name} articles on B2B marketing, demand generation, and revenue growth from Market Wavegen.`,
+        alternates: { canonical: `/blogs/category/${slug}` },
     };
 }
 

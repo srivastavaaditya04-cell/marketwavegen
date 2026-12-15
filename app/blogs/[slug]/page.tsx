@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { DEFAULT_OG_IMAGE } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Container } from '@/components/ui/container';
@@ -43,19 +44,20 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     return {
         title: `${post.title.rendered} | Market Wavegen Blog`,
         description,
+        alternates: { canonical: `/blogs/${slug}` },
         openGraph: {
             title: post.title.rendered,
             description,
             type: 'article',
             publishedTime: post.date,
             modifiedTime: post.modified,
-            images: featuredImage ? [{ url: featuredImage }] : [],
+            images: featuredImage ? [{ url: featuredImage }] : [DEFAULT_OG_IMAGE],
         },
         twitter: {
             card: 'summary_large_image',
             title: post.title.rendered,
             description,
-            images: featuredImage ? [featuredImage] : [],
+            images: featuredImage ? [featuredImage] : [DEFAULT_OG_IMAGE.url],
         },
     };
 }

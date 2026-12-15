@@ -8,7 +8,9 @@ interface ResourceCardProps {
 }
 
 export function ResourceCard({ post, label }: ResourceCardProps) {
-    const image = post._embedded?.['wp:featuredmedia']?.[0]?.source_url;
+    const media = post._embedded?.['wp:featuredmedia']?.[0];
+    const image = media?.source_url;
+    const imageAlt = media?.alt_text || extractTextFromHTML(post.title.rendered, 120);
     const pdf = extractPdfUrl(post.content.rendered);
     const excerpt = extractTextFromHTML(post.excerpt?.rendered || post.content.rendered, 130);
 
@@ -20,7 +22,7 @@ export function ResourceCard({ post, label }: ResourceCardProps) {
                         loading="lazy"
                         decoding="async"
                         src={image}
-                        alt=""
+                        alt={imageAlt}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     />
                 ) : (

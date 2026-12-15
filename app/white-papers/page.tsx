@@ -5,6 +5,7 @@ import { ResourceListing } from "@/components/blog/resource-listing";
 export const metadata: Metadata = {
     title: "White Papers | Market Wavegen",
     description: "In-depth research and strategic insights on the future of B2B demand generation.",
+    alternates: { canonical: "/white-papers" },
 };
 
 export default async function WhitePapersPage() {

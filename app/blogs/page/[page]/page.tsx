@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: BlogPageProps): Promise<Metad
     return {
         title: `Blog - Page ${pageNum} | Market Wavegen`,
         description: 'Expert perspectives on B2B marketing, demand generation, and revenue growth strategies.',
+        alternates: { canonical: `/blogs/page/${pageNum}` },
     };
 }
 

@@ -4,7 +4,8 @@ import { ResourceListing } from "@/components/blog/resource-listing";
 
 export const metadata: Metadata = {
     title: "Case Studies | Market Wavegen",
-    description: "Real-world success stories and measurable outcomes drove by Market Wavegen's signal intelligence.",
+    description: "Real-world success stories and measurable outcomes driven by Market Wavegen's signal intelligence.",
+    alternates: { canonical: "/case-study" },
 };
 
 export default async function CaseStudiesPage() {

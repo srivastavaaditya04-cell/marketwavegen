@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { DEFAULT_OG_IMAGE } from '@/lib/seo';
 import { BlogListing } from '@/components/blog/blog-listing';
 import {
     getBlogCategories,
@@ -11,10 +12,12 @@ import { NON_BLOG_CATEGORY_SLUGS } from '@/lib/wordpress-utils';
 export const metadata: Metadata = {
     title: 'Blog | Market Wavegen - B2B Marketing Insights',
     description: 'Expert perspectives on B2B marketing, demand generation, and revenue growth strategies.',
+    alternates: { canonical: '/blogs' },
     openGraph: {
         title: 'Blog | Market Wavegen',
         description: 'Expert perspectives on B2B marketing, demand generation, and revenue growth strategies.',
         type: 'website',
+        images: [DEFAULT_OG_IMAGE],
     },
 };
 

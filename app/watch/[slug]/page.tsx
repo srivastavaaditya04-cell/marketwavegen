@@ -21,6 +21,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return {
         title: `${video.title} | Market Wavegen`,
         description: video.description,
+        alternates: { canonical: `/watch/${slug}` },
     };
 }
 

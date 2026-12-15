@@ -14,6 +14,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
     const category = (await getBlogCategories()).find((c) => c.slug === slug);
     return {
         title: `${category?.name ?? 'Category'} articles - Page ${page} | Market Wavegen Blog`,
+        alternates: { canonical: `/blogs/category/${slug}/page/${page}` },
     };
 }
 
