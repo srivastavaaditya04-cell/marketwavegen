@@ -40,9 +40,9 @@ export function AboutVideo() {
     }, [hasAutoPlayed]);
 
     return (
-        <section ref={videoSectionRef} className="py-20 relative overflow-hidden">
+        <section ref={videoSectionRef} className="pt-20 pb-28 relative">
             {/* Background Glow */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-5xl h-full bg-[#0158e6]/5 blur-[120px] -z-10" />
+            <div className="absolute inset-0 glow-spot pointer-events-none -z-10" />
 
             <Container>
                 <div className="text-center mb-12">

@@ -11,6 +11,7 @@ import Link from "next/link";
 import { BentoGrid, BentoGridItem } from "@/components/ui/bento-grid";
 import { FAQ } from "@/components/sections/faq";
 import { AboutVideo } from "@/components/sections/about-video";
+import { Closing } from "@/components/site/kit";
 
 export default function AboutPage() {
     return (
@@ -110,7 +111,7 @@ export default function AboutPage() {
                             className="text-3xl md:text-5xl font-black text-ink uppercase tracking-tighter"
                         >
                             Why Market Wavegen <br />
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-yellow-vivid to-brand-cyan">Wins</span>
+                            <span className="accent accent-duo">Wins</span>
                         </motion.h2>
                     </div>
 
@@ -289,6 +290,12 @@ export default function AboutPage() {
                 <FAQ items={aboutContent.faq.items} variant="embedded" />
 
             </Container >
+
+            <Closing
+                heading="Talk to the team that will run your campaign."
+                body="Tell us about your audience, markets and goals. We will explain how we would approach the program and what you would see along the way."
+                button="Talk to Our Team"
+            />
         </div >
     );
 }

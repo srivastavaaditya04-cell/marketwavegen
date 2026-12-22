@@ -24,8 +24,8 @@ export function Footer() {
                             />
                         </Link>
 
-                        <p className="text-ink/60 text-lg font-medium leading-relaxed max-w-sm italic">
-                            "Transform your marketing strategy and achieve long-term success"
+                        <p className="text-ink/60 text-lg font-medium leading-relaxed max-w-sm">
+                            Global B2B demand generation, qualified by people and measured in the open.
                         </p>
 
                         <div className="flex gap-3">
@@ -53,12 +53,15 @@ export function Footer() {
                         </h4>
                         <ul className="space-y-4">
                             {[
-                                { name: "Home", href: "/" },
-                                { name: "About Us", href: "/about" },
+                                { name: "About", href: "/about" },
                                 { name: "Services", href: "/our-services" },
                                 { name: "Solutions", href: "/solutions" },
+                                { name: "Technology", href: "/technology" },
+                                { name: "How We Work", href: "/how-we-work" },
+                                { name: "Trust and Compliance", href: "/trust-and-compliance" },
+                                { name: "Resources", href: "/resources" },
                                 { name: "Careers", href: "/careers" },
-                                { name: "Contact Us", href: "/contact-us" }
+                                { name: "Contact", href: "/contact-us" }
                             ].map((item) => (
                                 <li key={item.name}>
                                     <Link href={item.href} className="text-ink/50 hover:text-ink transition-colors flex items-center group text-sm font-medium">
@@ -118,7 +121,7 @@ export function Footer() {
                                 </div>
                                 <div className="space-y-1">
                                     <span className="block text-[10px] font-bold text-ink/40 uppercase tracking-widest">Email Us</span>
-                                    <a href="mailto:sales@marketwavegen.com" className="text-ink font-medium hover:text-brand-cyan transition-colors">
+                                    <a href="mailto:sales@marketwavegen.com" className="text-ink text-base lg:text-sm xl:text-base font-medium hover:text-brand-cyan transition-colors">
                                         sales@marketwavegen.com
                                     </a>
                                 </div>
@@ -129,7 +132,7 @@ export function Footer() {
                                 </div>
                                 <div className="space-y-1">
                                     <span className="block text-[10px] font-bold text-ink/40 uppercase tracking-widest">Call Expert</span>
-                                    <a href="tel:+17867764116" className="text-ink font-medium hover:text-brand-cyan transition-colors">
+                                    <a href="tel:+17179738159" className="text-ink font-medium hover:text-brand-cyan transition-colors">
                                         +1 (717) 973-8159
                                     </a>
                                 </div>

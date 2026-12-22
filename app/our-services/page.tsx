@@ -1,121 +1,89 @@
-"use client";
-
-import { Container } from "@/components/ui/container";
-import { services } from "@/data";
-import { servicesFAQ } from "@/data/services-data";
-import { motion } from "framer-motion";
-import { ArrowLeft, CheckCircle2, ChevronRight } from "lucide-react";
 import Link from "next/link";
+import { Cpu, Crosshair, FileText, Globe, Layers, Mail, Megaphone, PhoneCall, Target, Users } from "lucide-react";
+import { Container } from "@/components/ui/container";
+import { Accent, Closing, CtaLink, FaqBand, IconTile, PageHero, PageShell, SURFACES, TONES } from "@/components/site/kit";
+import { serviceItems, servicesPageFaq } from "@/data/services-content";
+import { pageMetadata } from "@/lib/page-metadata";
 import { cn } from "@/lib/utils";
-import { FAQ } from "@/components/sections/faq";
+
+// Same order as serviceItems
+const icons = [Megaphone, Users, FileText, Target, Layers, Mail, PhoneCall, Crosshair, Globe, Cpu];
+
+export const metadata = pageMetadata(
+    "/our-services",
+    "B2B Demand Generation Services | Market Wavegen",
+    "Demand generation, ABM, content syndication, email, telemarketing and lead qualification, delivered across regions with clear reporting."
+);
 
 export default function ServicesPage() {
     return (
-        <div className="relative min-h-screen w-full bg-page overflow-hidden antialiased pt-28 md:pt-40 pb-12 md:pb-24">
-            {/* Background Texture */}
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_0%_0%,rgba(51,181,255,0.05)_0%,transparent_50%)]" />
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_100%_100%,rgba(1,88,230,0.05)_0%,transparent_50%)]" />
+        <PageShell>
+            <PageHero
+                title={<>Demand generation services for <Accent>B2B marketing teams.</Accent></>}
+                subheading="Ten services that can run on their own or as one coordinated program. Each is delivered by our team, qualified through conversation where it applies, and reported on in the same format."
+            >
+                <CtaLink href="#capabilities">Explore Our Capabilities</CtaLink>
+                <p className="mt-8 text-ink/70">
+                    Services describe what we deliver. To see how they combine around a specific objective, go to{" "}
+                    <Link href="/solutions" className="font-semibold text-brand-cyan underline underline-offset-4">Solutions</Link>.
+                </p>
+            </PageHero>
 
-            <Container className="relative z-10">
-                <div className="mb-12 md:mb-20">
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6 }}
-                        className="max-w-5xl"
-                    >
-                        <h1 className="text-3xl md:text-6xl font-bold text-ink mb-6 tracking-normal leading-none">
-                            Services Built for <br />
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0158e6] to-brand-cyan">Revenue Orchestration</span>
-                        </h1>
-                         <h2 className="text-xl md:text-2xl font-light text-ink/90 border-l-4 border-[#efef39] pl-4 italic mb-6">
-                               Designed for Continuous Growth.
-                            </h2>
-                        <p className="text-lg text-ink/60 max-w-2xl leading-relaxed">
-                            You need pipeline that converts. Each service is measured by opportunity creation, not volume.
-                        </p>
-                    </motion.div>
-                </div>
-
-                <div className="grid md:grid-cols-2 gap-8">
-                    {services.map((service, idx) => (
-                        <motion.div
-                            key={service.id}
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: idx * 0.1 }}
-                            className="group relative bg-ink/5 border border-ink/5 rounded-3xl p-8 hover:bg-ink/[0.07] hover:border-ink/10 transition-all duration-300"
-                        >
-                            <div className="flex justify-between items-start mb-6">
-                                <span className={cn(
-                                    "px-3 py-1 bg-ink/5 text-ink/50 rounded-lg text-sm font-mono font-bold border border-ink/5",
-                                    "group-hover:text-brand-cyan group-hover:border-[#33b5ff]/30 group-hover:bg-[#33b5ff]/10 transition-colors"
-                                )}>
-                                    {service.id}.
-                                </span>
-                            </div>
-
-                            <h3 className="text-2xl font-bold text-ink mb-8 group-hover:text-brand-cyan transition-colors">
-                                {service.title}
-                            </h3>
-
-                            <div className="space-y-8">
-                                {/* Problem Section */}
-                                <div>
-                                    <h4 className="text-xs font-bold uppercase tracking-widest text-ink/50 mb-2">Problem</h4>
-                                    <p className="text-ink/75 leading-relaxed text-sm md:text-base">
-                                        {service.problem}
-                                    </p>
-                                </div>
-
-                                {/* Divider */}
-                                <div className="h-px w-full bg-ink/5" />
-
-                                {/* What We Do Section */}
-                                <div>
-                                    <h4 className="text-xs font-bold uppercase tracking-widest text-[#0158e6] mb-2">What We Do</h4>
-                                    <p className="text-ink leading-relaxed text-sm md:text-base">
-                                        {service.whatWeDo}
-                                    </p>
-                                </div>
-
-                                {/* You Get Section */}
-                                <div className="bg-page/20 rounded-xl p-4 border border-ink/5">
-                                    <h4 className="text-xs font-bold uppercase tracking-widest text-brand-cyan mb-2 flex items-center gap-2">
-                                        <CheckCircle2 className="w-3 h-3" />
-                                        You Get
-                                    </h4>
-                                    <p className="text-ink/90 text-sm font-medium">
-                                        {service.youGet}
-                                    </p>
-                                </div>
-
-                                {/* Proof Section - Conditional */}
-                                {service.proof && (
-                                    <div className="mt-4 pt-4 border-t border-ink/5">
-                                        <div className="flex gap-3 items-start">
-                                            <span className="text-xs font-bold uppercase tracking-widest text-brand-yellow mt-1 shrink-0">Proof</span>
-                                            <p className="text-ink/60 text-sm italic">
-                                                "{service.proof}"
-                                            </p>
-                                        </div>
-                                    </div>
-                                )}
-                            </div>
-
-                            {/* Hover corner accent */}
-                            <div className="absolute top-0 right-0 p-8 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                <ChevronRight className="w-5 h-5 text-ink/20" />
-                            </div>
-                        </motion.div>
-                    ))}
-                </div>
-
-                {/* FAQ Section */}
-                <div className="mt-32">
-                    <FAQ items={servicesFAQ} variant="embedded" />
-                </div>
+            <Container className="scroll-mt-28" id="capabilities">
+                <nav aria-label="Services on this page" className="rounded-[2rem] border surface surface-blue p-6 md:p-10">
+                    <ol className="grid sm:grid-cols-2 gap-x-12">
+                        {serviceItems.map((s, i) => (
+                            <li key={s.id}>
+                                <a href={`#${s.id}`} className="flex gap-4 py-3 text-lg font-semibold hover:text-brand-cyan transition-colors">
+                                    <span className="w-6 text-brand-cyan tabular-nums">{i + 1}</span>{s.title}
+                                </a>
+                            </li>
+                        ))}
+                    </ol>
+                </nav>
             </Container>
-        </div>
+
+            <Container className="pt-6 md:pt-8 space-y-6 md:space-y-8">
+                {serviceItems.map((s, i) => (
+                    <section key={s.id} id={s.id} className={cn("scroll-mt-24 rounded-[2rem] border p-7 md:p-12 transition-colors", SURFACES[TONES[i % 3]])}>
+                        <div className="grid lg:grid-cols-12 gap-8 lg:gap-14">
+                            <div className="lg:col-span-5">
+                                <IconTile icon={icons[i]} tone={TONES[i % 3]} className="mb-7" />
+                                <h2 className="text-3xl md:text-4xl font-bold leading-tight mb-5">
+                                    <span className={TONES[i % 3] === "yellow" ? "text-brand-yellow" : "text-brand-cyan"}>{i + 1}.</span> {s.title}
+                                </h2>
+                                <p className="text-lg text-ink/80 leading-relaxed mb-8">{s.what}</p>
+                                <CtaLink href={s.cta.href} variant="secondary">{s.cta.label}</CtaLink>
+                            </div>
+                            <dl className="lg:col-span-7 grid md:grid-cols-2 gap-x-10 gap-y-8">
+                                <div>
+                                    <dt className="font-bold mb-2 text-brand-yellow">Challenge it addresses</dt>
+                                    <dd className="text-ink/70 leading-relaxed">{s.challenge}</dd>
+                                </div>
+                                <div>
+                                    <dt className="font-bold mb-2 text-brand-cyan">How we support it</dt>
+                                    <dd className="text-ink/70 leading-relaxed">{s.support}</dd>
+                                </div>
+                                <div>
+                                    <dt className="font-bold mb-2 text-brand-cyan">Use cases</dt>
+                                    <dd>
+                                        <ul className="list-disc pl-5 space-y-1 text-ink/70 leading-relaxed marker:text-brand-cyan">
+                                            {s.useCases.map((u) => <li key={u}>{u}</li>)}
+                                        </ul>
+                                    </dd>
+                                </div>
+                                <div>
+                                    <dt className="font-bold mb-2 text-brand-cyan">Potential outcomes</dt>
+                                    <dd className="text-ink/70 leading-relaxed">{s.outcomes}</dd>
+                                </div>
+                            </dl>
+                        </div>
+                    </section>
+                ))}
+            </Container>
+
+            <FaqBand items={servicesPageFaq} heading="Services FAQ" />
+            <Closing heading="Not sure which service fits?" body="Describe the objective and we will recommend a combination." button="Discuss Your Campaign" />
+        </PageShell>
     );
 }

@@ -18,7 +18,10 @@ export function Navbar() {
     const pathname = usePathname();
 
     useEffect(() => {
-        window.scrollTo(0, 0);
+        // Links such as /our-services#content-syndication must land on their section
+        const target = window.location.hash ? document.getElementById(window.location.hash.slice(1)) : null;
+        if (target) target.scrollIntoView({ behavior: "instant" }); // a smooth scroll is cancelled while the page loads
+        else window.scrollTo(0, 0);
         setIsMobileMenuOpen(false);
         setIsResourcesOpen(false);
     }, [pathname]);
@@ -30,18 +33,20 @@ export function Navbar() {
     }, []);
 
     const navLinks = [
-        { name: "Home", href: "/" },
-         { name: "About", href: "/about" },
         { name: "Services", href: "/our-services" },
         { name: "Solutions", href: "/solutions" },
-        { name: "Careers", href: "/careers" },
+        { name: "Technology", href: "/technology" },
+        { name: "How We Work", href: "/how-we-work" },
     ];
+    const aboutLink = { name: "About", href: "/about" };
 
+    // Case Studies stays out of the menu until at least two examples are client-approved.
     const resourceLinks = [
-        { name: "Blog", href: "/blogs", icon: Newspaper, desc: "Latest marketing insights" },
-        { name: "Case Studies", href: "/case-study", icon: FileText, desc: "Real success stories" },
-        { name: "White Papers", href: "/white-papers", icon: BookOpen, desc: "Deep industry research" },
+        { name: "Blog", href: "/blogs", icon: Newspaper },
+        { name: "Case Studies", href: "/case-study", icon: FileText },
+        { name: "White Papers", href: "/white-papers", icon: BookOpen },
     ];
+    const resourcesActive = pathname.startsWith("/resources") || resourceLinks.some((link) => pathname.startsWith(link.href));
 
     return (
         <nav className={cn(
@@ -67,13 +72,13 @@ export function Navbar() {
                         />
                     </Link>
                     {/* Desktop Nav */}
-                    <div className="hidden md:flex items-center gap-4 lg:gap-6 xl:gap-10">
+                    <div className="hidden xl:flex items-center gap-6 2xl:gap-8">
                         {navLinks.map((link) => (
                             <Link
                                 key={link.name}
                                 href={link.href}
                                 className={cn(
-                                    "text-sm font-bold uppercase tracking-wider xl:tracking-widest whitespace-nowrap transition-colors",
+                                    "text-sm font-bold uppercase tracking-wider whitespace-nowrap transition-colors",
                                     pathname === link.href ? "text-brand-cyan" : "text-ink/70 hover:text-brand-cyan"
                                 )}
                             >
@@ -87,18 +92,22 @@ export function Navbar() {
                             onMouseEnter={() => setIsResourcesOpen(true)}
                             onMouseLeave={() => setIsResourcesOpen(false)}
                         >
-                            <button className={cn(
-                                "flex items-center gap-1 text-sm font-bold uppercase tracking-wider xl:tracking-widest whitespace-nowrap transition-colors h-full py-2",
-                                resourceLinks.some(link => pathname.startsWith(link.href)) ? "text-brand-cyan" : "text-ink/70 hover:text-brand-cyan"
-                            )}>
+                            <Link
+                                href="/resources"
+                                onFocus={() => setIsResourcesOpen(true)}
+                                className={cn(
+                                    "flex items-center gap-1 text-sm font-bold uppercase tracking-wider whitespace-nowrap transition-colors h-full py-2",
+                                    resourcesActive ? "text-brand-cyan" : "text-ink/70 hover:text-brand-cyan"
+                                )}
+                            >
                                 Resources
                                 <ChevronDown className={cn("w-4 h-4 transition-transform duration-300", isResourcesOpen ? "rotate-180" : "")} />
-                            </button>
+                            </Link>
 
                             {/* Dropdown Menu */}
                             <div className={cn(
                                 "absolute top-full left-1/2 -translate-x-1/2 pt-4 w-72 transition-all duration-300 ease-out",
-                                isResourcesOpen ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 -translate-y-2 pointer-events-none"
+                                isResourcesOpen ? "opacity-100 translate-y-0 pointer-events-auto" : "invisible opacity-0 -translate-y-2 pointer-events-none"
                             )}>
                                 <div className="bg-page/95 backdrop-blur-xl border border-ink/10 rounded-2xl p-4 shadow-2xl">
                                     <div className="flex flex-col gap-2">
@@ -113,7 +122,6 @@ export function Navbar() {
                                                 </div>
                                                 <div>
                                                     <div className="text-sm font-bold text-ink uppercase tracking-wider">{link.name}</div>
-                                                    <div className="text-xs text-ink/50">{link.desc}</div>
                                                 </div>
                                             </Link>
                                         ))}
@@ -122,17 +130,28 @@ export function Navbar() {
                             </div>
                         </div>
 
+                        <Link
+                            href={aboutLink.href}
+                            onFocus={() => setIsResourcesOpen(false)}
+                            className={cn(
+                                "text-sm font-bold uppercase tracking-wider whitespace-nowrap transition-colors",
+                                pathname === aboutLink.href ? "text-brand-cyan" : "text-ink/70 hover:text-brand-cyan"
+                            )}
+                        >
+                            {aboutLink.name}
+                        </Link>
+
                         <ThemeToggle />
 
                         <Link href="/contact-us">
-                            <Button className="bg-[#0158e6] hover:bg-[#0046b8] text-white rounded-full px-5 xl:px-8 h-12 font-bold uppercase tracking-wider whitespace-nowrap shadow-[0_0_30px_-10px_rgba(1,88,230,0.5)]">
-                                Contact Us
+                            <Button className="bg-[#0158e6] hover:bg-[#0046b8] text-white rounded-full px-6 h-12 font-bold uppercase tracking-wider whitespace-nowrap shadow-[0_0_30px_-10px_rgba(1,88,230,0.5)]">
+                                Discuss Your Campaign
                             </Button>
                         </Link>
                     </div>
 
                     {/* Mobile Toggle */}
-                    <div className="md:hidden flex items-center gap-3">
+                    <div className="xl:hidden flex items-center gap-3">
                         <ThemeToggle />
                         <button
                             className="text-ink"
@@ -147,7 +166,7 @@ export function Navbar() {
 
             {/* Mobile Menu */}
             {isMobileMenuOpen && (
-                <div className="absolute top-full left-0 right-0 bg-page border-b border-ink/10 p-6 md:hidden max-h-[80vh] overflow-y-auto">
+                <div className="absolute top-full left-0 right-0 bg-page border-b border-ink/10 p-6 xl:hidden max-h-[80vh] overflow-y-auto">
                     <div className="flex flex-col gap-6">
                         {navLinks.map((link) => (
                             <Link
@@ -195,9 +214,17 @@ export function Navbar() {
                             )}
                         </div>
 
+                        <Link
+                            href={aboutLink.href}
+                            className={cn("text-xl font-bold uppercase transition-colors", pathname === aboutLink.href ? "text-brand-cyan" : "text-ink")}
+                            onClick={() => setIsMobileMenuOpen(false)}
+                        >
+                            {aboutLink.name}
+                        </Link>
+
                         <Link href="/contact-us" onClick={() => setIsMobileMenuOpen(false)}>
                             <Button className="w-full bg-[#0158e6] text-white rounded-full h-14 font-bold uppercase mt-2">
-                                Contact Us
+                                Discuss Your Campaign
                             </Button>
                         </Link>
                     </div>

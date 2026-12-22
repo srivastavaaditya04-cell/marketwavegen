@@ -16,7 +16,7 @@ export function BlogHero({
     title = (
         <>
             Insights & <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0158e6] via-brand-cyan to-brand-yellow-vivid">
+            <span className="accent accent-blue">
                 Intelligence
             </span>
         </>
@@ -27,8 +27,7 @@ export function BlogHero({
     return (
         <section className={`relative ${compact ? 'min-h-[40vh] pt-28 md:pt-40 pb-8' : 'min-h-[60vh] pt-32 md:pt-48 pb-16'} flex items-center justify-center overflow-hidden`}>
             {/* Background Effects */}
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(1,88,230,0.08)_0%,transparent_50%)]" />
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(239,239,57,0.05)_0%,transparent_40%)]" />
+            <div className="absolute inset-0 glow-page [mask-image:linear-gradient(to_bottom,black_40%,transparent)]" />
 
             {/* Animated Grid */}
             <div

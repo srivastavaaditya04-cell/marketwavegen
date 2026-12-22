@@ -1,141 +1,78 @@
-"use client";
-
-import { Container } from "@/components/ui/container";
-import { solutionsData, solutionsFAQ } from "@/data/solutions-data";
-import { FAQ } from "@/components/sections/faq";
-import {
-    DataVisual,
-    ContentVisual,
-    LanguageVisual,
-    MantechVisual,
-    EngineVisual,
-    LPVisual,
-    EmailVisual
-} from "@/components/sections/solution-visuals";
-import { motion } from "framer-motion";
-import { ArrowLeft, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
+import { BarChart3, FileText, Globe, MessagesSquare, Target, Users } from "lucide-react";
+import { Container } from "@/components/ui/container";
+import { Accent, Closing, CtaLink, IconTile, PageHero, PageShell, SURFACES, TONES } from "@/components/site/kit";
+import { serviceItems } from "@/data/services-content";
+import { solutionItems } from "@/data/solutions-content";
+import { CONTACT_PATH } from "@/lib/paths";
+import { pageMetadata } from "@/lib/page-metadata";
 import { cn } from "@/lib/utils";
 
-const visuals = [
-    DataVisual,
-    ContentVisual,
-    LanguageVisual,
-    MantechVisual,
-    EngineVisual,
-    LPVisual,
-    EmailVisual
-];
+// Same order as solutionItems
+const icons = [Globe, MessagesSquare, Target, Users, FileText, BarChart3];
+
+export const metadata = pageMetadata(
+    "/solutions",
+    "B2B Marketing Solutions by Objective | Market Wavegen",
+    "See how Market Wavegen supports market entry, regional campaigns, account programs, content-led marketing and marketing capacity for B2B teams."
+);
+
+const serviceTitle = (id: string) => serviceItems.find((s) => s.id === id)!.title;
 
 export default function SolutionsPage() {
     return (
-        <div className="relative min-h-screen w-full bg-page overflow-hidden antialiased pt-28 md:pt-40 pb-12 md:pb-24">
-            {/* Background Texture */}
-            <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(1,88,230,0.05),transparent_40%)]" />
+        <PageShell>
+            <PageHero
+                title={<>Start with the objective. <Accent>We will build the program.</Accent></>}
+                subheading="Solutions show how Market Wavegen's services combine to address a specific marketing challenge. Find the one closest to yours."
+            >
+                <CtaLink href={CONTACT_PATH}>Build Your Demand Generation Strategy</CtaLink>
+            </PageHero>
 
-            <Container className="relative z-10">
-                {/* Header */}
-                <div className="mb-12 md:mb-24">
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8 }}
-                        className="max-w-6xl"
-                    >
-                        <h1 className="text-3xl md:text-6xl font-bold text-ink mb-6 tracking-normal leading-none">
-                            Intelligence, Localization, and<br />
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0158e6] to-brand-cyan">Execution Working as One System</span>
-                        </h1>
-                       
-                         <h2 className="text-xl md:text-2xl font-light text-ink/90 border-l-4 border-[#efef39] pl-4 italic mb-8">
-                            Your data, content, signals, and outreach connected end-to-end.
-                            </h2>
-                    </motion.div>
-                </div>
-
-                {/* Solutions List (Zig Zag Layout) */}
-                <div className="flex flex-col gap-16 md:gap-32">
-                    {solutionsData.map((solution, idx) => {
-                        const VisualComponent = visuals[idx];
-                        const isEven = idx % 2 === 0;
-
-                        return (
-                            <div
-                                key={solution.id}
-                                className={cn(
-                                    "flex flex-col md:flex-row items-center gap-12 md:gap-20",
-                                    !isEven && "md:flex-row-reverse"
-                                )}
-                            >
-                                {/* Text Content */}
-                                <motion.div
-                                    initial={{ opacity: 0, x: isEven ? -30 : 30 }}
-                                    whileInView={{ opacity: 1, x: 0 }}
-                                    transition={{ duration: 0.6 }}
-                                    viewport={{ once: true, margin: "-100px" }}
-                                    className="flex-1 space-y-8"
-                                >
-                                    <div className="flex items-center gap-4">
-                                        <span className="text-4xl md:text-5xl font-bold text-ink/10">{solution.id}</span>
-                                        <div className="h-px bg-ink/10 flex-1" />
-                                    </div>
-
-                                    <div>
-                                        <h2 className="text-3xl md:text-4xl font-bold text-ink mb-2">{solution.title}</h2>
-                                        <p className="text-lg text-brand-cyan mb-6">{solution.subtitle}</p>
-                                    </div>
-
-                                    {/* Details List */}
-                                    <div className="bg-ink/5 border border-ink/5 rounded-2xl p-6">
-                                        <h4 className="text-xs font-bold uppercase tracking-widest text-ink/50 mb-4">
-                                            {solution.details.title}
-                                        </h4>
-                                        <div className="flex flex-wrap gap-2">
-                                            {solution.details.items.map((item, i) => (
-                                                <span key={i} className="px-3 py-1 bg-page/40 border border-ink/10 rounded-full text-sm text-ink/75">
-                                                    {item}
-                                                </span>
-                                            ))}
-                                        </div>
-                                    </div>
-
-                                    {/* Outcome */}
-                                    <div className="flex items-start gap-4 p-4 rounded-xl">
-                                        <div className="p-2 bg-[#0158e6]/10 rounded-lg shrink-0">
-                                            <CheckCircle2 className="w-5 h-5 text-[#0158e6]" />
-                                        </div>
-                                        <div>
-                                            <h4 className="text-xs font-bold uppercase tracking-widest text-[#0158e6] mb-1">
-                                                You Get
-                                            </h4>
-                                            <p className="text-ink font-medium">
-                                                {solution.outcome}
-                                            </p>
-                                        </div>
-                                    </div>
-                                </motion.div>
-
-                                {/* Visual Side */}
-                                <motion.div
-                                    initial={{ opacity: 0, scale: 0.95 }}
-                                    whileInView={{ opacity: 1, scale: 1 }}
-                                    transition={{ duration: 0.6, delay: 0.2 }}
-                                    viewport={{ once: true }}
-                                    className="flex-1 w-full aspect-[4/3] max-w-lg"
-                                >
-                                    <VisualComponent />
-                                </motion.div>
+            <Container className="space-y-6 md:space-y-8">
+                {solutionItems.map((s, i) => (
+                    <section key={s.id} id={s.id} className={cn("relative overflow-hidden scroll-mt-28 rounded-[2.5rem] border p-7 md:p-12 transition-colors", SURFACES[TONES[i % 3]])}>
+                        <IconTile icon={icons[i]} tone={TONES[i % 3]} className="mb-7" />
+                        <h2 className="max-w-4xl text-2xl md:text-4xl font-bold leading-tight text-balance mb-4">
+                            <span className={TONES[i % 3] === "yellow" ? "text-brand-yellow" : "text-brand-cyan"}>{i + 1}.</span> {s.title}
+                        </h2>
+                        <p className="max-w-3xl text-lg text-ink/80 mb-10"><strong className="text-ink">For:</strong> {s.forWho}</p>
+                        <div className="grid lg:grid-cols-2 gap-8 lg:gap-14">
+                            <div className="space-y-8">
+                                <div>
+                                    <h3 className="font-bold mb-2 text-brand-yellow">The challenge</h3>
+                                    <p className="text-ink/70 leading-relaxed">{s.challenge}</p>
+                                </div>
+                                <div>
+                                    <h3 className="font-bold mb-2 text-brand-cyan">Our approach</h3>
+                                    <p className="text-ink/70 leading-relaxed">
+                                        {s.approach.endsWith("see Technology.") ? (
+                                            <>{s.approach.replace("Technology.", "")}<Link href="/technology#intentpulse" className="text-brand-cyan underline underline-offset-4">Technology</Link>.</>
+                                        ) : s.approach}
+                                    </p>
+                                </div>
                             </div>
-                        );
-                    })}
-                </div>
-
-                {/* FAQ Section */}
-                <div className="mt-32">
-                    <FAQ items={solutionsFAQ} variant="embedded" />
-                </div>
-
+                            <div className="space-y-8">
+                                <div>
+                                    <h3 className="font-bold mb-2 text-brand-cyan">Services involved</h3>
+                                    <ul className="space-y-1">
+                                        {s.services.map((id) => (
+                                            <li key={id}><Link href={`/our-services#${id}`} className="text-brand-cyan underline-offset-4 hover:underline">{serviceTitle(id)}</Link></li>
+                                        ))}
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h3 className="font-bold mb-2 text-brand-cyan">What to expect</h3>
+                                    <p className="text-ink/70 leading-relaxed">{s.expect}</p>
+                                </div>
+                                <CtaLink href={CONTACT_PATH} variant="secondary">{s.cta}</CtaLink>
+                            </div>
+                        </div>
+                    </section>
+                ))}
             </Container>
-        </div>
+
+            <Closing heading="Tell us the objective." body="We will suggest a combination of services and explain how we would report on it." button="Build Your Demand Generation Strategy" />
+        </PageShell>
     );
 }

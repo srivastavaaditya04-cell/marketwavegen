@@ -626,11 +626,82 @@ html[data-theme="light"] .bg-\[\#efef39\]\/5 { background-color: rgba(245, 158, 
 html[data-theme="light"] .bg-\[\#efef39\]\/10 { background-color: rgba(245, 158, 11, 0.18); }
 
 /* Alternate section tint so long pages have rhythm instead of one flat white block */
-html[data-theme="light"] section:nth-of-type(even) {
-  background-color: #f3f7ff !important;
+/* Full-width bands only, faded at both ends so there is no hard line between sections */
+html[data-theme="light"] .band:nth-of-type(even) {
+  background-image: linear-gradient(to bottom, rgba(236, 244, 255, 0), #ecf4ff 180px, #ecf4ff calc(100% - 180px), rgba(236, 244, 255, 0));
 }
 
 /* Header: crisp white glass with a hairline shadow once you scroll */
 html[data-theme="light"] nav.fixed[class*="backdrop-blur"] {
   box-shadow: 0 6px 24px -12px rgba(1, 88, 230, 0.25);
 }
+
+/* ============================================
+   Content page colour: headline gradients, tinted cards, icon tiles, glows
+   (used by components/site/kit.tsx). Dark first, then a separate light palette.
+   ============================================ */
+.accent { color: transparent; -webkit-background-clip: text; background-clip: text; -webkit-box-decoration-break: clone; box-decoration-break: clone; background-image: linear-gradient(to right, var(--accent-stops)); }
+.accent-blue { --accent-stops: #0158e6, #33b5ff; }
+.accent-warm { --accent-stops: #efef39, #ffffff, #33b5ff; }
+.accent-duo { --accent-stops: #efef39, #33b5ff; }
+.accent-cool { --accent-stops: #33b5ff, #5cb6d6, #efef39; }
+
+.surface { transition: border-color .2s, box-shadow .2s; }
+.surface-blue { border-color: rgba(1, 88, 230, .3); background-image: linear-gradient(to bottom right, rgba(1, 88, 230, .25), rgba(1, 88, 230, .05)); }
+.surface-yellow { border-color: rgba(239, 239, 57, .3); background-image: linear-gradient(to bottom, rgba(239, 239, 57, .15), rgba(239, 239, 57, .02)); }
+.surface-cyan { border-color: rgba(51, 181, 255, .3); background-image: linear-gradient(to bottom right, rgba(51, 181, 255, .2), rgba(51, 181, 255, .05)); }
+.surface-mix { border-color: rgba(51, 181, 255, .3); background-image: linear-gradient(to right, rgba(1, 88, 230, .25), rgba(51, 181, 255, .1), rgba(239, 239, 57, .1)); }
+a.surface-blue:hover, li > a.surface-blue:hover { border-color: rgba(1, 88, 230, .75); }
+a.surface-yellow:hover { border-color: rgba(239, 239, 57, .7); }
+a.surface-cyan:hover { border-color: rgba(51, 181, 255, .7); }
+
+.tile-blue { color: #33b5ff; background: rgba(1, 88, 230, .2); border-color: rgba(1, 88, 230, .5); box-shadow: 0 0 24px rgba(1, 88, 230, .35); }
+.tile-yellow { color: #efef39; background: rgba(239, 239, 57, .1); border-color: rgba(239, 239, 57, .4); box-shadow: 0 0 24px rgba(239, 239, 57, .15); }
+.tile-cyan { color: #33b5ff; background: rgba(51, 181, 255, .1); border-color: rgba(51, 181, 255, .4); box-shadow: 0 0 24px rgba(51, 181, 255, .25); }
+
+.glow-hero { background-image: radial-gradient(circle at 85% 30%, rgba(1, 88, 230, .3), transparent 45%), radial-gradient(circle at 100% 85%, rgba(51, 181, 255, .16), transparent 40%), radial-gradient(circle at 0% 100%, rgba(239, 239, 57, .08), transparent 35%); }
+.glow-page { background-image: radial-gradient(circle at 10% 0%, rgba(1, 88, 230, .22), transparent 50%), radial-gradient(circle at 95% 20%, rgba(51, 181, 255, .14), transparent 45%), radial-gradient(circle at 60% 0%, rgba(239, 239, 57, .05), transparent 35%); }
+.glow-split { background-image: radial-gradient(circle at 100% 0%, rgba(1, 88, 230, .16), transparent 45%), radial-gradient(circle at 0% 100%, rgba(239, 239, 57, .07), transparent 40%); }
+.glow-wash { background-image: radial-gradient(ellipse at 50% 50%, rgba(1, 88, 230, .2), rgba(1, 88, 230, .05) 55%, transparent 80%); }
+.glow-cyan { background-image: radial-gradient(circle at 0% 20%, rgba(51, 181, 255, .13), transparent 45%), radial-gradient(circle at 100% 90%, rgba(1, 88, 230, .16), transparent 45%); }
+
+.glow-spot { background-image: radial-gradient(closest-side, rgba(1, 88, 230, .22), transparent); }
+.panel-vivid { border-color: rgba(1, 88, 230, .4); background-image: radial-gradient(circle at 100% 0%, rgba(51, 181, 255, .28), transparent 45%), radial-gradient(circle at 0% 100%, rgba(239, 239, 57, .12), transparent 40%), linear-gradient(to bottom right, rgba(1, 88, 230, .3), rgba(51, 181, 255, .1)); }
+.faq-item[open] { border-color: rgba(1, 88, 230, .5); background-image: linear-gradient(to bottom right, rgba(1, 88, 230, .2), rgba(1, 88, 230, .05)); }
+
+/* Light: white cards with clean tints and solid colour, never dark-mode tints on white */
+html[data-theme="light"] .accent-blue { --accent-stops: #0158e6, #0095e8; }
+html[data-theme="light"] .accent-warm { --accent-stops: #d9480f, #e88700; }
+html[data-theme="light"] .accent-duo { --accent-stops: #d9480f, #e88700; }
+html[data-theme="light"] .accent-cool { --accent-stops: #0158e6, #0095e8; }
+
+html[data-theme="light"] .surface { background-color: #fff !important; box-shadow: 0 1px 2px rgba(11, 18, 32, .04), 0 18px 40px -18px rgba(1, 88, 230, .28); }
+html[data-theme="light"] .surface-blue { border-color: #c5dcff; background-image: linear-gradient(to bottom right, #e3eeff, #ffffff 70%); }
+html[data-theme="light"] .surface-yellow { border-color: #ffdf8a; background-image: linear-gradient(to bottom right, #fff1c2, #ffffff 70%); }
+html[data-theme="light"] .surface-cyan { border-color: #b4e4ff; background-image: linear-gradient(to bottom right, #d9f3ff, #ffffff 70%); }
+html[data-theme="light"] .surface-mix { border-color: #b4e4ff; background-image: linear-gradient(to right, #e3eeff, #eefaff 55%, #fff6da); }
+html[data-theme="light"] a.surface-blue:hover { border-color: #0158e6; }
+html[data-theme="light"] a.surface-yellow:hover { border-color: #f59e0b; }
+html[data-theme="light"] a.surface-cyan:hover { border-color: #0095e8; }
+
+html[data-theme="light"] .tile { color: #fff; border-color: transparent; }
+html[data-theme="light"] .tile-blue { background: linear-gradient(135deg, #3b8bff, #0158e6); box-shadow: 0 10px 22px -8px rgba(1, 88, 230, .6); }
+html[data-theme="light"] .tile-yellow { background: linear-gradient(135deg, #ffb52e, #ee7a00); box-shadow: 0 10px 22px -8px rgba(238, 122, 0, .55); }
+html[data-theme="light"] .tile-cyan { background: linear-gradient(135deg, #4cc6ff, #0095e8); box-shadow: 0 10px 22px -8px rgba(0, 149, 232, .55); }
+
+html[data-theme="light"] .glow-hero { background-image: radial-gradient(circle at 90% 25%, #b9deff, transparent 48%), radial-gradient(circle at 100% 95%, #c9f1ff, transparent 40%), radial-gradient(circle at 0% 100%, #fff0bd, transparent 32%); }
+html[data-theme="light"] .glow-page { background-image: radial-gradient(circle at 95% 5%, #c3e3ff, transparent 48%), radial-gradient(circle at 0% 0%, #e6f2ff, transparent 45%), radial-gradient(circle at 60% 0%, #fff7dc, transparent 30%); }
+html[data-theme="light"] .glow-split { background-image: radial-gradient(circle at 100% 0%, #d3eaff, transparent 45%), radial-gradient(circle at 0% 100%, #fff3cc, transparent 38%); }
+html[data-theme="light"] .glow-wash { background-image: radial-gradient(ellipse at 50% 50%, #deefff, transparent 75%); }
+html[data-theme="light"] .glow-cyan { background-image: radial-gradient(circle at 0% 20%, #d6f3ff, transparent 45%), radial-gradient(circle at 100% 90%, #d9eaff, transparent 45%); }
+
+html[data-theme="light"] .glow-spot { background-image: radial-gradient(closest-side, #cfe4ff, transparent); }
+html[data-theme="light"] .panel-vivid { --ink: #ffffff; border-color: transparent; background-image: radial-gradient(circle at 100% 0%, #28b1ff, transparent 55%), linear-gradient(to bottom right, #0158e6, #0147bd); box-shadow: 0 30px 60px -28px rgba(1, 88, 230, .7); }
+html[data-theme="light"] .panel-vivid p { color: rgba(255, 255, 255, .92); }
+html[data-theme="light"] .panel-vivid .panel-button { background: #fff; color: #0147bd; box-shadow: none; }
+html[data-theme="light"] .faq-item[open] { border-color: #0158e6; background-image: linear-gradient(to bottom right, #e3eeff, #ffffff 70%); }
+
+/* Swap between a dark and a light version of the same picture */
+.light-only { display: none; }
+html[data-theme="light"] .light-only { display: block; }
+html[data-theme="light"] .light-hide { display: none; }

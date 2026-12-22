@@ -15,8 +15,8 @@ const montserrat = Montserrat({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Market Wavegen | Precision B2B Demand Gen",
-  description: "We use real-time intent, buyer behavior, and tech stack intelligence to plan demand programs that engage the right audience before competitors do.",
+  title: "B2B Demand Generation Partner | Market Wavegen",
+  description: "Market Wavegen runs multichannel B2B demand generation for global marketing teams, with audience targeting, human-led qualification and clear reporting.",
   openGraph: {
     siteName: SITE_NAME,
     type: "website",

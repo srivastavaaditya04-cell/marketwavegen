@@ -11,7 +11,7 @@ export function Section({ className, children, style, allowOverflow, ...props }:
     return (
         <section
             className={cn(
-                "py-24 md:py-32 w-full relative",
+                "band py-24 md:py-32 w-full relative",
                 !allowOverflow && "overflow-hidden",
                 className
             )}

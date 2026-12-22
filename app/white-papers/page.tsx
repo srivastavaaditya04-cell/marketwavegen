@@ -20,7 +20,7 @@ export default async function WhitePapersPage() {
                 badge: "Deep Dives",
                 title: (
                     <>
-                        White <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan to-brand-yellow-vivid">Papers</span>
+                        White <span className="accent accent-cool">Papers</span>
                     </>
                 ),
                 subtitle: "In-depth research and strategic insights on the future of B2B demand generation.",

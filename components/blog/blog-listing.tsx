@@ -43,7 +43,7 @@ export function BlogListing({
         <div className="min-h-screen bg-page text-ink">
             <BlogHero compact {...hero} />
 
-            <section className="pb-20 md:pb-28 relative">
+            <section className="pt-4 md:pt-8 pb-20 md:pb-28 relative">
                 <Container>
                     <div className="mb-10">
                         <CategoryBar categories={categories} activeSlug={activeSlug} />

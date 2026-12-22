@@ -20,7 +20,7 @@ export default async function CaseStudiesPage() {
                 badge: "Success Stories",
                 title: (
                     <>
-                        Case <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-yellow-vivid to-brand-cyan">Studies</span>
+                        Case <span className="accent accent-duo">Studies</span>
                     </>
                 ),
                 subtitle: "A showcase of how we transform raw buyer signals into predictable revenue for global B2B organizations.",
