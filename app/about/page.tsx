@@ -256,7 +256,7 @@ export default function AboutPage() {
 
                                 {/* Logo Container with white background */}
                                 <div className="relative z-10 w-full h-full p-6 flex items-center justify-center">
-                                    <div className="w-full h-full bg-ink rounded-xl p-4 flex items-center justify-center group-hover:shadow-lg group-hover:shadow-[#efef39]/20 transition-all duration-300">
+                                    <div className="w-full h-full bg-white rounded-xl p-4 flex items-center justify-center group-hover:shadow-lg group-hover:shadow-[#efef39]/20 transition-all duration-300">
                                         <img
                                             src={feature.image}
                                             alt={feature.name}
