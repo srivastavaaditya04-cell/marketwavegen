@@ -1,9 +1,10 @@
 import Link from "next/link";
-import Image from "next/image";
-import { ArrowUpRight, BadgeCheck, Crosshair, Eye, FileText, Layers, Megaphone, PhoneCall, ShieldCheck, Target, Users } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BadgeCheck, Crosshair, Eye, FileText, Layers, Megaphone, PhoneCall, Radar, ShieldCheck, Target, Users } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { BackgroundBeams } from "@/components/ui/background-beams";
-import { Accent, Band, CtaLink, FaqBand, Heading, IconTile, SURFACES, TextLink, TONES } from "@/components/site/kit";
+import { Accent, Band, CtaLink, FaqBand, Heading, TextLink } from "@/components/site/kit";
+import { CycleSteps, Reveal } from "@/components/site/motion";
+import { BarsPanel, ChecklistPanel, ConversationPanel, HubPanel, LiveIcon, PeoplePanel, type Move } from "@/components/site/visuals";
 import { MarketGlobe } from "@/components/site/market-globe";
 import { CampaignForm } from "@/components/site/campaign-form";
 import { CONTACT_PATH } from "@/lib/paths";
@@ -34,10 +35,15 @@ const differences = [
 ];
 
 const quality = [
-    "Agree the audience, the qualification criteria and the measures that matter.",
-    "Validate the data before outreach begins.",
-    "Qualify responses through conversation, not assumption.",
-    "Report on what happened and review it with you.",
+    { title: "Agree the audience, the qualification criteria and the measures that matter." },
+    { title: "Validate the data before outreach begins." },
+    { title: "Qualify responses through conversation, not assumption." },
+    { title: "Report on what happened and review it with you." },
+];
+
+// Same order as capabilities: the original site's tiled grid
+const tiles = [
+    "md:col-span-2 surface surface-blue", "md:row-span-2 surface surface-yellow", "glass", "glass", "glass", "md:col-span-2 surface surface-cyan",
 ];
 
 const faq = [
@@ -48,60 +54,76 @@ const faq = [
     { question: "How is AI used?", answer: "AI assists with validation and qualification support. We describe what each tool does, and we do not claim capabilities we have not confirmed. See Technology and Trust and Compliance." },
 ];
 
+const moves: Move[] = ["ring", "beat", "float", "float", "ring", "look"];
+
 export default function Home() {
     return (
-        <main className="w-full bg-page text-ink overflow-hidden antialiased">
+        <main className="w-full bg-page text-ink overflow-x-clip antialiased">
             {/* 1. Hero */}
-            <section className="relative overflow-hidden">
+            <section className="relative overflow-hidden min-h-screen flex flex-col justify-center">
                 <div className="absolute inset-0 glow-hero [mask-image:linear-gradient(to_bottom,black_65%,transparent)] pointer-events-none" />
                 <BackgroundBeams />
-                <Container className="relative z-10 pt-32 md:pt-48 pb-14 md:pb-20">
-                    <p className="text-base md:text-lg font-semibold text-brand-cyan mb-5">Global Demand Generation. Built for Growth.</p>
-                    <h1 className="max-w-6xl text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.08] text-balance mb-8">
-                        B2B demand generation, <Accent>qualified by people</Accent> and measured in the open.
-                    </h1>
-                    <p className="max-w-3xl text-lg md:text-xl text-ink/75 leading-relaxed border-l-4 border-[#efef39] pl-5">
-                        Market Wavegen plans and runs multichannel demand programs for B2B marketing teams globally. We combine audience intelligence, human-led qualification and transparent reporting, so you know who was reached, what was said and what it produced.
-                    </p>
-                    <div className="flex flex-col sm:flex-row gap-4 mt-10">
-                        <CtaLink href={CONTACT_PATH}>Discuss Your Campaign</CtaLink>
-                        <CtaLink href="/our-services" variant="secondary">Explore Our Capabilities</CtaLink>
-                    </div>
-                    <ul className="mt-14 md:mt-20 pt-6 border-t border-ink/15 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-3 font-semibold text-ink/85">
-                        {strip.map((s, i) => (
-                            <li key={s} className="flex items-center gap-3">
-                                <BadgeCheck className={cn("w-5 h-5 shrink-0", i % 2 ? "text-brand-yellow" : "text-brand-cyan")} aria-hidden /> {s}
-                            </li>
-                        ))}
-                    </ul>
+                <Container className="relative z-10 pt-28 md:pt-40 pb-16 md:pb-20">
+                    <Reveal className="max-w-6xl">
+                        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-ink leading-[1.05] mb-8">
+                            B2B demand generation, <span className="accent a-shine">qualified by people</span> and measured in the open.
+                        </h1>
+                    </Reveal>
+                    <Reveal delay={0.2}>
+                        <p className="text-xl md:text-3xl lg:text-4xl font-light text-ink/90 border-l-4 border-[#efef39] pl-6 italic leading-snug">
+                            Global Demand Generation.<br /> Built for Growth.
+                        </p>
+                        <p className="mt-6 pl-6 border-l border-ink/15 max-w-3xl text-base md:text-lg text-ink/70 leading-relaxed">
+                            Market Wavegen plans and runs multichannel demand programs for B2B marketing teams globally. We combine audience intelligence, human-led qualification and transparent reporting, so you know who was reached, what was said and what it produced.
+                        </p>
+                        <div className="flex flex-col sm:flex-row gap-4 mt-8">
+                            <CtaLink href={CONTACT_PATH}>Discuss Your Campaign</CtaLink>
+                            <CtaLink href="/our-services" variant="secondary">Explore Our Capabilities</CtaLink>
+                        </div>
+                    </Reveal>
+                    <Reveal delay={0.4}>
+                        <ul className="mt-12 md:mt-16 flex flex-wrap gap-3">
+                            {strip.map((s, i) => (
+                                <li key={s} className="flex items-center gap-2.5 px-4 py-2 rounded-full glass text-sm font-semibold text-ink/85">
+                                    <BadgeCheck className={cn("w-4 h-4 shrink-0 a-beat", i % 2 ? "text-brand-yellow" : "text-brand-cyan")} style={{ animationDelay: `${i * 0.5}s` }} aria-hidden /> {s}
+                                </li>
+                            ))}
+                        </ul>
+                    </Reveal>
                 </Container>
             </section>
 
             {/* 2. Core value proposition */}
             <Band glow="split">
-                <div className="grid lg:grid-cols-2 gap-8 lg:gap-20">
-                    <Heading>Demand generation that <Accent tone="warm">stands up to scrutiny.</Accent></Heading>
-                    <div className="space-y-5 text-lg text-ink/75 leading-relaxed">
-                        <p>Marketing leaders are asked to show more than activity. They need the right accounts reached, conversations that mean something, and reporting that sales and finance will accept.</p>
-                        <p>Market Wavegen works as an extension of your team. You set the objective: reach into a new market, engagement with named accounts, or qualified conversations for sales. We design the audience, run the channels, qualify the response and report on it plainly.</p>
-                    </div>
+                <Heading className="mb-12 md:mb-16">Demand generation that <br className="hidden md:block" /><Accent tone="warm">stands up to scrutiny.</Accent></Heading>
+                <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                    <Reveal className="space-y-6">
+                        <p className="text-xl md:text-2xl text-ink font-medium leading-relaxed">Marketing leaders are asked to show more than activity. They need the right accounts reached, conversations that mean something, and reporting that sales and finance will accept.</p>
+                        <p className="text-lg text-ink/65 leading-relaxed border-l-2 border-[#0158e6] pl-6 md:pl-8">Market Wavegen works as an extension of your team. You set the objective: reach into a new market, engagement with named accounts, or qualified conversations for sales. We design the audience, run the channels, qualify the response and report on it plainly.</p>
+                    </Reveal>
+                    <Reveal from="scale" delay={0.2} className="w-full aspect-[4/3] max-w-xl mx-auto"><HubPanel labels={["Audience", "Channels", "Response", "Report"]} /></Reveal>
                 </div>
             </Band>
 
             {/* 3. Capabilities */}
             <Band glow="wash">
-                <Heading className="mb-10 md:mb-14">What we run for <Accent>B2B marketing teams.</Accent></Heading>
-                <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <Heading caps={false} className="mb-12 md:mb-16">What we run for <br /><Accent>B2B marketing teams.</Accent></Heading>
+                <ul className="grid grid-cols-1 md:grid-cols-3 gap-6 md:auto-rows-[minmax(270px,auto)]">
                     {capabilities.map((c, i) => (
-                        <li key={c.anchor}>
-                            <Link href={`/our-services#${c.anchor}`} className={cn("group flex flex-col h-full rounded-[2rem] border p-8 transition-colors", SURFACES[TONES[(i + Math.floor(i / 3)) % 3]])}>
-                                <IconTile icon={c.icon} tone={TONES[(i + Math.floor(i / 3)) % 3]} className="mb-8" />
-                                <h3 className="flex items-start justify-between gap-4 text-xl font-bold mb-3 group-hover:text-brand-cyan transition-colors">
-                                    {c.title}
-                                    <ArrowUpRight className="w-5 h-5 mt-1 shrink-0 text-ink/40 group-hover:text-brand-cyan" aria-hidden />
-                                </h3>
-                                <p className="text-ink/70 leading-relaxed">{c.text}</p>
-                            </Link>
+                        <li key={c.anchor} className={tiles[i].replace(/glass|surface(-\w+)?/g, "").trim()}>
+                            <Reveal delay={i * 0.08} className="h-full">
+                                <Link href={`/our-services#${c.anchor}`} className={cn("group relative overflow-hidden h-full flex flex-col justify-between gap-10 border p-6 sm:p-8 rounded-[24px] md:rounded-[32px] transition-all duration-500", tiles[i].replace(/md:\S+/g, ""))}>
+                                    <span className="flex justify-between items-start">
+                                        <LiveIcon icon={c.icon} move={moves[i]} tone={i === 1 ? "yellow" : "cyan"} delay={i * 0.5} />
+                                        <span aria-hidden className="text-4xl sm:text-5xl font-mono font-bold text-ink/10 group-hover:text-ink/60 transition-colors">0{i + 1}</span>
+                                    </span>
+                                    <span>
+                                        <h3 className="text-xl sm:text-2xl font-bold leading-tight mb-3 text-ink">{c.title}</h3>
+                                        <span className="block text-lg leading-relaxed font-light text-ink/75">{c.text}</span>
+                                    </span>
+                                    <ArrowUpRight aria-hidden className="absolute right-7 bottom-7 w-6 h-6 text-brand-cyan opacity-0 group-hover:opacity-100 transition-opacity" />
+                                </Link>
+                            </Reveal>
                         </li>
                     ))}
                 </ul>
@@ -110,42 +132,49 @@ export default function Home() {
 
             {/* 4. How we are different */}
             <Band glow="split">
-                <Heading className="mb-10 md:mb-14">Three things we <Accent tone="warm">hold ourselves to.</Accent></Heading>
-                <div className="grid md:grid-cols-3 gap-10 lg:gap-14">
+                <Heading className="mb-12 md:mb-16">Three things we <br className="hidden md:block" /><Accent tone="warm">hold ourselves to.</Accent></Heading>
+                <div className="grid md:grid-cols-3 gap-6 md:gap-8">
                     {differences.map((d, i) => (
-                        <div key={d.title}>
-                            <IconTile icon={d.icon} tone={TONES[i]} className="mb-7" />
-                            <h3 className="text-xl md:text-2xl font-bold leading-snug mb-4">{d.title}</h3>
-                            <p className="text-ink/70 text-lg leading-relaxed">{d.text}</p>
-                        </div>
+                        <Reveal key={d.title} delay={i * 0.1} className="h-full">
+                            <div className="group glass glass-hover h-full p-8 md:p-10 rounded-[32px] md:rounded-[40px] transition-all duration-500">
+                                <LiveIcon icon={d.icon} tone={i === 1 ? "yellow" : "cyan"} move={i === 1 ? "look" : "beat"} delay={i * 0.6} className="mb-10 p-5 rounded-3xl" />
+                                <h3 className="text-2xl md:text-3xl font-bold leading-tight mb-5">{d.title}</h3>
+                                <p className="text-ink/65 text-lg leading-relaxed font-light">{d.text}</p>
+                            </div>
+                        </Reveal>
                     ))}
                 </div>
             </Band>
 
             {/* 5. Technology and intelligence: ConvrsAI first, IntentPulse as a preview, then Mantech Mark */}
             <Band glow="cyan">
-                <Heading className="mb-8">Technology that supports the work. <Accent tone="cool">People stay accountable for it.</Accent></Heading>
-                <p className="max-w-3xl text-lg text-ink/75 leading-relaxed mb-10 md:mb-14">
+                <Heading className="mb-8 [&_h2]:md:text-5xl">Technology that supports the work. <Accent tone="cool">People stay accountable for it.</Accent></Heading>
+                <Reveal><p className="max-w-3xl text-lg md:text-xl text-ink/65 leading-relaxed mb-12 md:mb-16">
                     Mantech Mark, our signal intelligence platform, supports validation and prioritization. ConvrsAI supports validation and AI-assisted email and voice qualification. Both operate inside processes that people supervise.
-                </p>
-                <div className="grid lg:grid-cols-5 gap-5">
-                    <div className="lg:col-span-3 lg:row-span-2 flex flex-col justify-end relative overflow-hidden min-h-80 lg:min-h-[26rem] rounded-[2.5rem] p-8 md:p-12 text-white bg-gradient-to-br from-[#33b5ff] via-[#0158e6] to-[#012a75] shadow-[0_30px_80px_-30px_rgba(1,88,230,0.8)]">
-                        <Image src="/images/about/human.png" alt="" fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover object-top opacity-60 mix-blend-screen" />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#012a75] via-[#012a75]/50 to-transparent" />
-                        <h3 className="relative text-4xl md:text-6xl font-bold mb-4">ConvrsAI</h3>
-                        <p className="relative text-lg md:text-xl leading-relaxed text-white/90 max-w-xl">Supports validation and AI-assisted qualification by email and voice.</p>
+                </p></Reveal>
+                <Reveal>
+                    <div className="grid lg:grid-cols-2 items-center gap-8 lg:gap-12 rounded-[32px] md:rounded-[40px] border panel-tech p-6 md:p-12 mb-6 md:mb-8">
+                        <div>
+                            <h3 className="text-4xl md:text-6xl font-bold tracking-tighter mb-5">Convrs<span className="text-brand-cyan">AI</span></h3>
+                            <p className="text-lg md:text-2xl text-ink/80 leading-relaxed font-light">Supports validation and AI-assisted qualification by email and voice.</p>
+                        </div>
+                        <div className="aspect-[4/3]"><ConversationPanel labels={["Email", "Voice"]} /></div>
                     </div>
-                    <div className={cn("lg:col-span-2 flex flex-col justify-end rounded-[2rem] border p-8", SURFACES.yellow)}>
+                </Reveal>
+                <div className="grid md:grid-cols-2 gap-6 md:gap-8">
+                    <Reveal className="h-full"><div className="group glass glass-hover h-full rounded-[32px] md:rounded-[40px] p-8 md:p-10 transition-all duration-500">
+                        <LiveIcon icon={Eye} tone="yellow" move="look" className="mb-8" />
                         <div className="flex flex-wrap items-center gap-3 mb-3">
                             <h3 className="text-2xl md:text-3xl font-bold">IntentPulse</h3>
                             <span className="rounded-full bg-[#efef39] text-black text-sm font-semibold px-3 py-0.5">Preview</span>
                         </div>
-                        <p className="text-lg text-ink/70">Prospect Engagement Intelligence.</p>
-                    </div>
-                    <div className={cn("lg:col-span-2 flex flex-col justify-end rounded-[2rem] border p-8", SURFACES.cyan)}>
+                        <p className="text-lg text-ink/65 font-light">Prospect Engagement Intelligence.</p>
+                    </div></Reveal>
+                    <Reveal delay={0.1} className="h-full"><div className="group glass glass-hover h-full rounded-[32px] md:rounded-[40px] p-8 md:p-10 transition-all duration-500">
+                        <LiveIcon icon={Radar} move="spin" className="mb-8" />
                         <h3 className="text-2xl md:text-3xl font-bold mb-3">Mantech Mark</h3>
-                        <p className="text-lg text-ink/70">Our signal intelligence platform. Supports validation and prioritization.</p>
-                    </div>
+                        <p className="text-lg text-ink/65 font-light">Our signal intelligence platform. Supports validation and prioritization.</p>
+                    </div></Reveal>
                 </div>
                 <div className="mt-10"><TextLink href="/technology">Explore our technology</TextLink></div>
             </Band>
@@ -155,69 +184,67 @@ export default function Home() {
                 <div className="grid lg:grid-cols-2 gap-10 lg:gap-20 items-center">
                     <MarketGlobe className="max-w-[34rem] mx-auto" />
                     <div>
-                    <Heading className="mb-8">Campaigns that <Accent tone="cool">travel across markets.</Accent></Heading>
-                    <p className="text-lg text-ink/75 leading-relaxed">We run programs across regions and adapt language, tone and timing to each market. Regional data and outreach requirements are mapped before a campaign launches, not after.</p>
+                        <Heading className="mb-8 [&_h2]:md:text-5xl">Campaigns that <Accent tone="cool">travel across markets.</Accent></Heading>
+                        <Reveal><p className="text-lg md:text-xl text-ink/65 leading-relaxed border-l-2 border-[#0158e6] pl-6 md:pl-8">We run programs across regions and adapt language, tone and timing to each market. Regional data and outreach requirements are mapped before a campaign launches, not after.</p></Reveal>
                     </div>
                 </div>
             </Band>
 
             {/* 7. Quality and performance approach */}
-            <Band glow="split">
-                <div className="grid lg:grid-cols-2 gap-10 lg:gap-20">
-                    <div>
-                        <Heading className="mb-8">Quality is defined <Accent tone="warm">before the campaign starts.</Accent></Heading>
-                        <TextLink href="/how-we-work">See how we work</TextLink>
-                    </div>
-                    <ol className="space-y-4">
-                        {quality.map((q, i) => (
-                            <li key={q} className={cn("flex items-center gap-6 rounded-2xl border p-5 md:p-6 text-lg", SURFACES[TONES[i % 3]])}>
-                                <span className="flex items-center justify-center w-12 h-12 shrink-0 rounded-xl bg-[#efef39] text-black text-xl font-bold tabular-nums shadow-[0_0_30px_rgba(239,239,57,0.3)]">{i + 1}</span>
-                                <span className="text-ink/85">{q}</span>
-                            </li>
-                        ))}
-                    </ol>
-                </div>
+            <Band glow="split" className="blueprint">
+                <Heading className="mb-12 md:mb-16">Quality is defined <br className="hidden md:block" /><Accent>before the campaign starts.</Accent></Heading>
+                <CycleSteps
+                    steps={quality}
+                    visuals={[<PeoplePanel key="0" />, <ChecklistPanel key="1" labels={["Contact", "Role", "Organization"]} />, <ConversationPanel key="2" labels={["Email", "Voice"]} />, <BarsPanel key="3" label="Report" />]}
+                />
+                <div className="mt-12"><TextLink href="/how-we-work">See how we work</TextLink></div>
             </Band>
 
             {/* 8. Proof points. The document's third card, a sample campaign report, waits until that report exists. */}
             <Band glow="cyan">
-                <Heading className="mb-10">Evidence <Accent>you can inspect.</Accent></Heading>
-                <div className="grid md:grid-cols-2 gap-5">
+                <Heading className="mb-12 md:mb-16">Evidence <Accent>you can inspect.</Accent></Heading>
+                <div className="grid md:grid-cols-2 gap-6 md:gap-10">
                     {[
                         { title: "How we qualify", href: "/how-we-work", label: "How We Work", icon: BadgeCheck, tone: "yellow" as const },
-                        { title: "Data and compliance practices", href: "/trust-and-compliance", label: "Trust and Compliance", icon: ShieldCheck, tone: "blue" as const },
-                    ].map((c) => (
-                        <Link key={c.href} href={c.href} className={cn("group rounded-[2rem] border p-8 md:p-10 transition-colors", SURFACES[c.tone])}>
-                            <IconTile icon={c.icon} tone={c.tone} className="mb-8" />
-                            <h3 className="text-2xl md:text-3xl font-bold mb-6">{c.title}</h3>
-                            <span className="inline-flex items-center gap-2 font-semibold text-brand-cyan">{c.label} <ArrowUpRight className="w-4 h-4" aria-hidden /></span>
-                        </Link>
+                        { title: "Data and compliance practices", href: "/trust-and-compliance", label: "Trust and Compliance", icon: ShieldCheck, tone: "cyan" as const },
+                    ].map((c, i) => (
+                        <Reveal key={c.href} from="scale" delay={i * 0.15} className="h-full">
+                            <Link href={c.href} className="group glass flex flex-col h-full p-8 md:p-12 rounded-[32px] md:rounded-[48px] transition-all duration-500">
+                                <LiveIcon icon={c.icon} tone={c.tone} move="beat" delay={i} className="mb-10 rounded-3xl" />
+                                <h3 className="text-2xl md:text-4xl font-bold mb-8 tracking-tight">{c.title}</h3>
+                                <span className="mt-auto inline-flex items-center gap-2 font-semibold text-brand-cyan">{c.label} <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1.5" aria-hidden /></span>
+                            </Link>
+                        </Reveal>
                     ))}
                 </div>
-            </Band>
 
-            {/* 9. Client trust and credibility */}
-            <Band glow="split">
-                <div className="grid lg:grid-cols-2 gap-8 lg:gap-20">
-                    <Heading>Handled <Accent tone="duo">with care.</Accent></Heading>
-                    <div className="space-y-6 text-lg text-ink/75 leading-relaxed">
-                        <p>Buyer data is handled under documented security and privacy processes. Policies are listed on our Trust and Compliance page.</p>
-                        <TextLink href="/trust-and-compliance">Trust and Compliance</TextLink>
+                {/* 9. Client trust and credibility */}
+                <Reveal className="mt-16 md:mt-24">
+                    <div className="glass p-8 md:p-14 rounded-[32px] md:rounded-[40px] flex flex-col md:flex-row md:items-center gap-8 md:gap-14">
+                        <span aria-hidden className="relative w-24 h-24 rounded-full bg-gradient-to-br from-[#efef39] to-[#33b5ff] p-0.5 shrink-0">
+                            <span className="absolute inset-0 rounded-full border border-[#33b5ff] a-ring" />
+                            <span className="w-full h-full rounded-full bg-page flex items-center justify-center"><ShieldCheck className="w-10 h-10 text-brand-yellow a-beat" strokeWidth={1.5} /></span>
+                        </span>
+                        <div className="space-y-4">
+                            <h2 className="text-3xl md:text-5xl font-bold tracking-tight">Handled <Accent tone="duo">with care.</Accent></h2>
+                            <p className="text-lg md:text-xl text-ink/65 leading-relaxed font-light">Buyer data is handled under documented security and privacy processes. Policies are listed on our Trust and Compliance page.</p>
+                            <TextLink href="/trust-and-compliance">Trust and Compliance</TextLink>
+                        </div>
                     </div>
-                </div>
+                </Reveal>
             </Band>
 
             {/* 10. FAQ */}
             <FaqBand items={faq} />
 
             {/* 11. Final conversion section */}
-            <Band glow="wash" id="discuss">
-                <div className="grid lg:grid-cols-2 gap-10 lg:gap-20">
+            <Band glow="wash" id="discuss" className="blueprint">
+                <div className="grid lg:grid-cols-2 gap-12 lg:gap-24">
                     <div>
-                        <Heading className="mb-6">Tell us what the campaign <Accent tone="warm">needs to achieve.</Accent></Heading>
-                        <p className="text-lg text-ink/75 leading-relaxed">Share your audience, markets and objectives. We will come back with a view on how we would approach it, including channels, qualification and reporting.</p>
+                        <Heading className="mb-8 [&_h2]:md:text-5xl">Tell us what the campaign <Accent>needs to achieve.</Accent></Heading>
+                        <Reveal><p className="text-lg md:text-xl text-ink/65 leading-relaxed border-l-2 border-[#efef39] pl-6 font-light">Share your audience, markets and objectives. We will come back with a view on how we would approach it, including channels, qualification and reporting.</p></Reveal>
                     </div>
-                    <CampaignForm source="Home - Discuss Your Campaign" />
+                    <Reveal delay={0.1}><CampaignForm source="Home - Discuss Your Campaign" /></Reveal>
                 </div>
             </Band>
         </main>

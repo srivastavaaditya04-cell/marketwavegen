@@ -5,7 +5,7 @@ import { useId, useState } from "react";
 import { serviceItems } from "@/data/services-content";
 
 const inputClass =
-    "w-full bg-page border border-ink/20 rounded-xl px-4 py-3.5 text-base text-ink focus:border-brand-cyan focus:outline-2 focus:outline-[#33b5ff]/40 transition-colors";
+    "w-full bg-ink/5 border border-ink/15 rounded-xl px-5 py-4 text-base text-ink focus:border-brand-cyan focus:outline-2 focus:outline-[#33b5ff]/40 transition-colors";
 
 function Field({ label, name, type = "text", autoComplete }: { label: string; name: string; type?: string; autoComplete?: string }) {
     const id = useId();
@@ -60,7 +60,7 @@ export function CampaignForm({ source, withServices = false }: { source: string;
 
     if (status === "success") {
         return (
-            <div role="status" className="rounded-[2rem] border surface surface-blue p-8 md:p-10">
+            <div role="status" className="glass rounded-[2rem] shadow-2xl p-8 md:p-10">
                 <p className="text-2xl font-bold text-ink mb-2">Thank you. Your message has been sent.</p>
                 <p className="text-lg text-ink/70">A member of the team will respond.</p>
             </div>
@@ -68,7 +68,7 @@ export function CampaignForm({ source, withServices = false }: { source: string;
     }
 
     return (
-        <form onSubmit={handleSubmit} className="rounded-[2rem] border surface surface-blue p-6 md:p-10 space-y-5">
+        <form onSubmit={handleSubmit} className="glass rounded-[2rem] shadow-2xl p-6 md:p-10 space-y-5">
             <div className="grid sm:grid-cols-2 gap-5">
                 <Field label="Name" name="name" autoComplete="name" />
                 <Field label="Work email" name="email" type="email" autoComplete="email" />
@@ -107,7 +107,7 @@ export function CampaignForm({ source, withServices = false }: { source: string;
             <button
                 type="submit"
                 disabled={status === "loading"}
-                className="w-full min-h-14 rounded-full bg-[#0158e6] hover:bg-[#0046b8] disabled:opacity-60 shadow-[0_10px_30px_-8px_rgba(1,88,230,0.6)] text-white text-base font-semibold transition-colors cursor-pointer"
+                className="w-full min-h-16 rounded-2xl bg-[#0158e6] hover:bg-[#0046b8] disabled:opacity-60 shadow-[0_10px_30px_-8px_rgba(1,88,230,0.6)] text-white text-lg font-bold transition-all hover:scale-[1.02] active:scale-95 cursor-pointer"
             >
                 {status === "loading" ? "Sending..." : "Discuss Your Campaign"}
             </button>

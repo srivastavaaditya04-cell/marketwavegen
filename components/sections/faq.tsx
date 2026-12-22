@@ -83,10 +83,10 @@ export function FAQ({ items = faqs, variant = "default" }: FAQProps) {
                                     onClick={() => setOpenIndex(index === openIndex ? null : index)}
                                     className="w-full text-left p-6 md:p-8 flex items-center justify-between gap-4"
                                 >
-                                    <span className={`text-xl font-medium transition-colors ${openIndex === index ? 'text-ink' : 'text-zinc-300 group-hover:text-ink'}`}>
+                                    <span className={`text-xl font-medium transition-colors ${openIndex === index ? 'text-ink' : 'text-ink/80 group-hover:text-ink'}`}>
                                         {index + 1 < 10 ? `0${index + 1}` : index + 1}. {faq.question}
                                     </span>
-                                    <div className={`shrink-0 w-10 h-10 rounded-full flex items-center justify-center border transition-all ${openIndex === index ? 'bg-[#33b5ff] border-[#33b5ff] text-white rotate-180' : 'border-ink/20 text-white/50 group-hover:border-ink/50 group-hover:text-white'}`}>
+                                    <div className={`shrink-0 w-10 h-10 rounded-full flex items-center justify-center border transition-all ${openIndex === index ? 'bg-[#33b5ff] border-[#33b5ff] text-white rotate-180' : 'border-ink/20 text-ink/50 group-hover:border-ink/50 group-hover:text-ink'}`}>
                                         {openIndex === index ? <Minus size={20} /> : <Plus size={20} />}
                                     </div>
                                 </button>

@@ -1,15 +1,12 @@
 import Link from "next/link";
-import { BarChart3, FileText, Globe, MessagesSquare, Target, Users } from "lucide-react";
+import { PhoneCall } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { Accent, Closing, CtaLink, IconTile, PageHero, PageShell, SURFACES, TONES } from "@/components/site/kit";
+import { Accent, Closing, CtaLink, Label, Outcome, PageHero, PageShell, ZigZag } from "@/components/site/kit";
+import { BarsPanel, ChecklistPanel, DocumentsPanel, FlowPanel, GlobePanel, PeoplePanel } from "@/components/site/visuals";
 import { serviceItems } from "@/data/services-content";
 import { solutionItems } from "@/data/solutions-content";
 import { CONTACT_PATH } from "@/lib/paths";
 import { pageMetadata } from "@/lib/page-metadata";
-import { cn } from "@/lib/utils";
-
-// Same order as solutionItems
-const icons = [Globe, MessagesSquare, Target, Users, FileText, BarChart3];
 
 export const metadata = pageMetadata(
     "/solutions",
@@ -19,56 +16,63 @@ export const metadata = pageMetadata(
 
 const serviceTitle = (id: string) => serviceItems.find((s) => s.id === id)!.title;
 
+// Same order as solutionItems. Labels are words from each solution's own text.
+const visuals = [
+    <GlobePanel key="0" labels={["Language", "Tone", "Timing"]} />,
+    <ChecklistPanel key="1" labels={["Role", "Project context", "Timing"]} icon={PhoneCall} />,
+    <PeoplePanel key="2" />,
+    <FlowPanel key="3" labels={["List building", "Outreach", "Qualification"]} />,
+    <DocumentsPanel key="4" labels={["White papers", "Research", "Webinars"]} />,
+    <BarsPanel key="5" label="Campaign performance" />,
+];
+
 export default function SolutionsPage() {
     return (
         <PageShell>
             <PageHero
-                title={<>Start with the objective. <Accent>We will build the program.</Accent></>}
-                subheading="Solutions show how Market Wavegen's services combine to address a specific marketing challenge. Find the one closest to yours."
+                title={<>Start with the objective.<br /><Accent>We will build the program.</Accent></>}
+                lead="Solutions show how Market Wavegen's services combine to address a specific marketing challenge."
+                body="Find the one closest to yours."
             >
                 <CtaLink href={CONTACT_PATH}>Build Your Demand Generation Strategy</CtaLink>
             </PageHero>
 
-            <Container className="space-y-6 md:space-y-8">
+            <Container className="flex flex-col gap-20 md:gap-32 pb-8 md:pb-16">
                 {solutionItems.map((s, i) => (
-                    <section key={s.id} id={s.id} className={cn("relative overflow-hidden scroll-mt-28 rounded-[2.5rem] border p-7 md:p-12 transition-colors", SURFACES[TONES[i % 3]])}>
-                        <IconTile icon={icons[i]} tone={TONES[i % 3]} className="mb-7" />
-                        <h2 className="max-w-4xl text-2xl md:text-4xl font-bold leading-tight text-balance mb-4">
-                            <span className={TONES[i % 3] === "yellow" ? "text-brand-yellow" : "text-brand-cyan"}>{i + 1}.</span> {s.title}
-                        </h2>
-                        <p className="max-w-3xl text-lg text-ink/80 mb-10"><strong className="text-ink">For:</strong> {s.forWho}</p>
-                        <div className="grid lg:grid-cols-2 gap-8 lg:gap-14">
-                            <div className="space-y-8">
-                                <div>
-                                    <h3 className="font-bold mb-2 text-brand-yellow">The challenge</h3>
-                                    <p className="text-ink/70 leading-relaxed">{s.challenge}</p>
-                                </div>
-                                <div>
-                                    <h3 className="font-bold mb-2 text-brand-cyan">Our approach</h3>
-                                    <p className="text-ink/70 leading-relaxed">
-                                        {s.approach.endsWith("see Technology.") ? (
-                                            <>{s.approach.replace("Technology.", "")}<Link href="/technology#intentpulse" className="text-brand-cyan underline underline-offset-4">Technology</Link>.</>
-                                        ) : s.approach}
-                                    </p>
-                                </div>
+                    <ZigZag key={s.id} index={i} id={s.id} visual={visuals[i]}>
+                        <div>
+                            <h2 className="text-3xl md:text-4xl font-bold text-ink leading-tight mb-3">{s.title}</h2>
+                            <p className="text-lg text-brand-cyan"><strong>For:</strong> {s.forWho}</p>
+                        </div>
+                        <div className="space-y-5">
+                            <div>
+                                <Label tone="yellow">The challenge</Label>
+                                <p className="text-ink/75 leading-relaxed">{s.challenge}</p>
                             </div>
-                            <div className="space-y-8">
-                                <div>
-                                    <h3 className="font-bold mb-2 text-brand-cyan">Services involved</h3>
-                                    <ul className="space-y-1">
-                                        {s.services.map((id) => (
-                                            <li key={id}><Link href={`/our-services#${id}`} className="text-brand-cyan underline-offset-4 hover:underline">{serviceTitle(id)}</Link></li>
-                                        ))}
-                                    </ul>
-                                </div>
-                                <div>
-                                    <h3 className="font-bold mb-2 text-brand-cyan">What to expect</h3>
-                                    <p className="text-ink/70 leading-relaxed">{s.expect}</p>
-                                </div>
-                                <CtaLink href={CONTACT_PATH} variant="secondary">{s.cta}</CtaLink>
+                            <div>
+                                <Label tone="blue">Our approach</Label>
+                                <p className="text-ink/75 leading-relaxed">
+                                    {s.approach.endsWith("see Technology.") ? (
+                                        <>{s.approach.replace("Technology.", "")}<Link href="/technology#intentpulse" className="text-brand-cyan underline underline-offset-4">Technology</Link>.</>
+                                    ) : s.approach}
+                                </p>
                             </div>
                         </div>
-                    </section>
+                        <div className="glass rounded-2xl p-6">
+                            <Label className="mb-4">Services involved</Label>
+                            <ul className="flex flex-wrap gap-2">
+                                {s.services.map((id) => (
+                                    <li key={id}>
+                                        <Link href={`/our-services#${id}`} className="block px-3 py-1.5 bg-page/40 border border-ink/15 rounded-full text-sm text-ink/80 hover:border-brand-cyan hover:text-brand-cyan transition-colors">
+                                            {serviceItems.find((x) => x.id === id)!.title}
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                        <Outcome label="What to expect">{s.expect}</Outcome>
+                        <CtaLink href={CONTACT_PATH} variant="secondary">{s.cta}</CtaLink>
+                    </ZigZag>
                 ))}
             </Container>
 

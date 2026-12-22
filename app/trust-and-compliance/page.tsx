@@ -1,10 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Cookie, FileText, Lock, ShieldCheck, Users } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { Accent, Band, Closing, Heading, PageHero, PageShell, SURFACES, TONES } from "@/components/site/kit";
+import { Accent, Band, Closing, Heading, PageHero, PageShell, ZigZag } from "@/components/site/kit";
+import { Reveal } from "@/components/site/motion";
+import { GlobePanel, HubPanel, LiveIcon } from "@/components/site/visuals";
 import { pageMetadata } from "@/lib/page-metadata";
-import { cn } from "@/lib/utils";
 
 export const metadata = pageMetadata(
     "/trust-and-compliance",
@@ -15,54 +15,52 @@ export const metadata = pageMetadata(
 // Not shown until confirmed (see the content document, Page 7): the certificate list, and the statements
 // on detail validation, consent records and opt-out requests.
 const policies = [
-    { name: "Privacy Policy", href: "/privacy-policy" },
-    { name: "Cookie Policy", href: "/cookie-policy" },
-    { name: "Terms and Conditions", href: "/terms-and-conditions" },
-    { name: "Do Not Sell My Info", href: "/do-not-sell-my-information" },
+    { name: "Privacy Policy", icon: Lock, href: "/privacy-policy" },
+    { name: "Cookie Policy", icon: Cookie, href: "/cookie-policy" },
+    { name: "Terms and Conditions", icon: FileText, href: "/terms-and-conditions" },
+    { name: "Do Not Sell My Info", icon: ShieldCheck, href: "/do-not-sell-my-information" },
 ];
 
 export default function TrustPage() {
     return (
         <PageShell>
             <PageHero
-                title={<>Data handled with care and <Accent>explained plainly.</Accent></>}
-                subheading="Marketing leaders and procurement teams ask how buyer data is sourced, protected and used. This page answers that directly."
+                title={<>Data handled with care and<br /><Accent>explained plainly.</Accent></>}
+                lead="Marketing leaders and procurement teams ask how buyer data is sourced, protected and used."
+                body="This page answers that directly."
             />
 
-            <Container className="pb-6 md:pb-10">
-                <div className="relative h-56 md:h-80 rounded-[2.5rem] overflow-hidden border border-[#33b5ff]/30 bg-black">
-                    <Image src="/images/about/proprietary.png" alt="" fill priority sizes="(min-width: 1400px) 1336px, 100vw" className="object-cover object-[50%_45%]" />
-                </div>
-            </Container>
-
-            <Band glow="split">
-                <div className="grid lg:grid-cols-2 gap-8 lg:gap-20">
-                    <Heading>Data <Accent tone="warm">practices</Accent></Heading>
-                    <p className="text-lg text-ink/75 leading-relaxed">Regional requirements are mapped before a campaign launches. We do not provide legal advice, and clients should confirm requirements for their own business with counsel.</p>
-                </div>
-            </Band>
-
-            <Band glow="wash">
-                <div className="grid lg:grid-cols-2 gap-8 lg:gap-20">
-                    <Heading>Responsible <Accent tone="cool">AI</Accent></Heading>
-                    <p className="text-lg text-ink/75 leading-relaxed">
+            <Container className="flex flex-col gap-20 md:gap-32 pb-12 md:pb-20">
+                <ZigZag index={0} visual={<GlobePanel labels={["Sourced", "Protected", "Used"]} />}>
+                    <h2 className="text-3xl md:text-5xl font-bold text-ink">Data <Accent tone="warm">practices</Accent></h2>
+                    <p className="text-lg md:text-xl text-ink/70 leading-relaxed">Regional requirements are mapped before a campaign launches. We do not provide legal advice, and clients should confirm requirements for their own business with counsel.</p>
+                </ZigZag>
+                <ZigZag index={1} visual={<HubPanel icon={Users} labels={["Validation", "Qualification", "Review"]} />}>
+                    <h2 className="text-3xl md:text-5xl font-bold text-ink">Responsible <Accent tone="cool">AI</Accent></h2>
+                    <p className="text-lg md:text-xl text-ink/70 leading-relaxed">
                         AI supports validation and qualification. People review outcomes and handle judgement calls. We explain what each tool does when asked, in writing. See{" "}
                         <Link href="/technology" className="text-brand-cyan underline underline-offset-4">Technology</Link>.
                     </p>
-                </div>
-            </Band>
+                </ZigZag>
+            </Container>
 
             <Band glow="cyan">
-                <div className="grid lg:grid-cols-2 gap-8 lg:gap-20">
-                    <Heading><Accent tone="duo">Policies</Accent></Heading>
-                    <ul className="grid sm:grid-cols-2 gap-4">
-                        {policies.map((p, i) => (
-                            <li key={p.href}>
-                                <Link href={p.href} className={cn("flex items-start justify-between gap-4 h-full rounded-2xl border p-6 text-lg font-semibold transition-colors", SURFACES[TONES[i % 3]])}>{p.name} <ArrowUpRight className="w-5 h-5 mt-1 shrink-0 text-brand-cyan" aria-hidden /></Link>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
+                <Heading className="mb-12 md:mb-16"><Accent tone="duo">Policies</Accent></Heading>
+                <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    {policies.map((p, i) => (
+                        <li key={p.href}>
+                            <Reveal delay={i * 0.08} className="h-full">
+                                <Link href={p.href} className="group glass flex flex-col h-full rounded-[32px] p-8 transition-all duration-500">
+                                    <span className="flex justify-between items-start mb-12">
+                                        <LiveIcon icon={p.icon} tone={i % 2 ? "yellow" : "cyan"} move={i % 2 ? "ring" : "beat"} delay={i * 0.5} />
+                                        <ArrowUpRight className="w-6 h-6 text-ink/40 group-hover:text-brand-cyan transition-colors" aria-hidden />
+                                    </span>
+                                    <span className="mt-auto text-xl font-bold">{p.name}</span>
+                                </Link>
+                            </Reveal>
+                        </li>
+                    ))}
+                </ul>
             </Band>
 
             <Closing heading="Have a procurement or security question?" body="Send it to the team. We will respond with the relevant documents." button="Talk to Our Team" />
