@@ -45,6 +45,6 @@ export const brands = [
     },
     {
         name: "Adobe",
-    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Adobe_Corporate_logo.svg/512px-Adobe_Corporate_logo.svg.png"
+    logo: "https://upload.wikimedia.org/wikipedia/commons/6/6e/Adobe_Corporate_logo.svg"
     }
 ];

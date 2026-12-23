@@ -7,6 +7,11 @@ import { CycleSteps, Reveal } from "@/components/site/motion";
 import { BarsPanel, ChecklistPanel, ConversationPanel, HubPanel, LiveIcon, PeoplePanel, type Move } from "@/components/site/visuals";
 import { MarketGlobe } from "@/components/site/market-globe";
 import { CampaignForm } from "@/components/site/campaign-form";
+import { AiOrchestration } from "@/components/sections/ai-orchestration";
+import { AbmSystem } from "@/components/sections/abm-system";
+import { FlipSignals } from "@/components/sections/flip-signals";
+import { DemandCreation } from "@/components/sections/demand-creation";
+import { TrustedBrands } from "@/components/sections/trusted-brands";
 import { CONTACT_PATH } from "@/lib/paths";
 import { pageMetadata } from "@/lib/page-metadata";
 import { cn } from "@/lib/utils";
@@ -63,26 +68,33 @@ export default function Home() {
             <section className="relative overflow-hidden min-h-screen flex flex-col justify-center">
                 <div className="absolute inset-0 glow-hero [mask-image:linear-gradient(to_bottom,black_65%,transparent)] pointer-events-none" />
                 <BackgroundBeams />
-                <Container className="relative z-10 pt-28 md:pt-40 pb-16 md:pb-20">
+                <Container className="relative z-10 pt-28 md:pt-32 pb-14 md:pb-16">
+                    <div className="lg:grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-8 xl:gap-12 lg:items-center">
+                    <div>
                     <Reveal className="max-w-6xl">
-                        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-ink leading-[1.05] mb-8">
+                        <h1 className="text-4xl sm:text-5xl lg:text-[2.35rem] xl:text-5xl 2xl:text-[3.25rem] font-bold text-ink leading-[1.12] mb-6 md:mb-7">
                             B2B demand generation, <span className="accent a-shine">qualified by people</span> and measured in the open.
                         </h1>
                     </Reveal>
                     <Reveal delay={0.2}>
-                        <p className="text-xl md:text-3xl lg:text-4xl font-light text-ink/90 border-l-4 border-[#efef39] pl-6 italic leading-snug">
+                        <p className="text-xl md:text-2xl font-light text-ink/90 border-l-4 border-[#efef39] pl-6 italic leading-snug">
                             Global Demand Generation.<br /> Built for Growth.
                         </p>
-                        <p className="mt-6 pl-6 border-l border-ink/15 max-w-3xl text-base md:text-lg text-ink/70 leading-relaxed">
+                        <p className="mt-6 pl-6 border-l border-ink/15 max-w-2xl text-base text-ink/70 leading-relaxed">
                             Market Wavegen plans and runs multichannel demand programs for B2B marketing teams globally. We combine audience intelligence, human-led qualification and transparent reporting, so you know who was reached, what was said and what it produced.
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4 mt-8">
-                            <CtaLink href={CONTACT_PATH}>Discuss Your Campaign</CtaLink>
-                            <CtaLink href="/our-services" variant="secondary">Explore Our Capabilities</CtaLink>
+                            <CtaLink href={CONTACT_PATH} className="lg:max-xl:px-4 lg:max-xl:text-sm">Discuss Your Campaign</CtaLink>
+                            <CtaLink href="/our-services" variant="secondary" className="lg:max-xl:px-4 lg:max-xl:text-sm">Explore Our Capabilities</CtaLink>
                         </div>
                     </Reveal>
+                    </div>
+                    <Reveal from="scale" delay={0.2} className="mt-10 lg:mt-0">
+                        <MarketGlobe className="mx-auto max-w-[19rem] sm:max-w-[24rem] lg:max-w-[31rem]" />
+                    </Reveal>
+                    </div>
                     <Reveal delay={0.4}>
-                        <ul className="mt-12 md:mt-16 flex flex-wrap gap-3">
+                        <ul className="mt-10 lg:mt-12 flex flex-wrap gap-3">
                             {strip.map((s, i) => (
                                 <li key={s} className="flex items-center gap-2.5 px-4 py-2 rounded-full glass text-sm font-semibold text-ink/85">
                                     <BadgeCheck className={cn("w-4 h-4 shrink-0 a-beat", i % 2 ? "text-brand-yellow" : "text-brand-cyan")} style={{ animationDelay: `${i * 0.5}s` }} aria-hidden /> {s}
@@ -179,6 +191,11 @@ export default function Home() {
                 <div className="mt-10"><TextLink href="/technology">Explore our technology</TextLink></div>
             </Band>
 
+            {/* Sections kept from the original home page (feedback of 23 Dec 2026) */}
+            <AiOrchestration />
+            <AbmSystem />
+            <FlipSignals />
+
             {/* 6. Global execution */}
             <Band glow="wash">
                 <div className="grid lg:grid-cols-2 gap-10 lg:gap-20 items-center">
@@ -189,6 +206,8 @@ export default function Home() {
                     </div>
                 </div>
             </Band>
+
+            <DemandCreation />
 
             {/* 7. Quality and performance approach */}
             <Band glow="split" className="blueprint">
@@ -233,6 +252,8 @@ export default function Home() {
                     </div>
                 </Reveal>
             </Band>
+
+            <TrustedBrands />
 
             {/* 10. FAQ */}
             <FaqBand items={faq} />

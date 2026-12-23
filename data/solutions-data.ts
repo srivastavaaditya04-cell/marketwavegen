@@ -9,6 +9,9 @@ import {
     Mail
 } from "lucide-react";
 
+/** The company's own published attribution for the 32M and 498M figures. */
+export const figuresSource = "Source: Mantech Mark™, Market Wavegen's signal intelligence platform.";
+
 export const solutionsData = [
     {
         id: "01",

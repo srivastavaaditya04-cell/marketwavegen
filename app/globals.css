@@ -788,3 +788,8 @@ html[data-theme="light"] .vis-chip { background-color: #fff; }
   .a-ring, .a-halo, .a-drop { opacity: 0; }
   .a-fan { animation-play-state: paused; }
 }
+
+/* Black lettering (Amazon) turns white on the dark theme and keeps its orange */
+html:not([data-theme="light"]) .logo-black-text { filter: invert(1) hue-rotate(180deg); }
+:root { --deep-shadow: rgba(0, 0, 0, .9); }
+html[data-theme="light"] { --deep-shadow: rgba(1, 88, 230, .3); }

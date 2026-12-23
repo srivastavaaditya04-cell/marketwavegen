@@ -5,11 +5,15 @@ import { Section } from "@/components/ui/section";
 import { motion } from "framer-motion";
 import { signalSources, emotionalContext } from "@/data";
 import { Search, UserCheck, Zap } from "lucide-react";
+import { useScrollStep } from "@/components/site/use-scroll-step";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
 export function FlipSignals() {
-    const [activeBox, setActiveBox] = useState<number | null>(null);
+    const [tapped, setTapped] = useState<number | null>(null);
+    const [hovered, setHovered] = useState<number | null>(null);
+    const [boxesRef, scrolled] = useScrollStep<HTMLDivElement>(2, 1024, ["start 75%", "end 25%"]);
+    const activeBox = hovered ?? scrolled ?? tapped;
 
     return (
         <Section className="relative overflow-hidden py-24 lg:py-40">
@@ -47,14 +51,14 @@ export function FlipSignals() {
                     </motion.div>
                 </div>
 
-                <div className="grid lg:grid-cols-2 gap-10 md:gap-12">
+                <div ref={boxesRef} className="grid lg:grid-cols-2 gap-10 md:gap-12">
                     {/* Signal Sources Column */}
                     <motion.div
                         initial={{ opacity: 0, scale: 0.95 }}
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ amount: 0.3 }}
                         onViewportEnter={() => {
-                            if (window.innerWidth < 1024) setActiveBox(0);
+                            if (window.innerWidth < 1024) setTapped(0);
                         }}
                         transition={{ duration: 0.6 }}
                         className={cn(
@@ -63,7 +67,8 @@ export function FlipSignals() {
                                 ? "border-ink/20 shadow-xl shadow-blue-500/10"
                                 : "border-ink/10 lg:opacity-60 lg:grayscale-[0.5] hover:opacity-100 hover:grayscale-0"
                         )}
-                        onMouseEnter={() => setActiveBox(0)}
+                        onMouseEnter={() => setHovered(0)}
+                        onMouseLeave={() => setHovered(null)}
                     >
                         <div className={cn(
                             "w-16 h-16 rounded-3xl border flex items-center justify-center mb-10 transition-all duration-500",
@@ -98,7 +103,7 @@ export function FlipSignals() {
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ amount: 0.3 }}
                         onViewportEnter={() => {
-                            if (window.innerWidth < 1024) setActiveBox(1);
+                            if (window.innerWidth < 1024) setTapped(1);
                         }}
                         transition={{ duration: 0.6, delay: 0.2 }}
                         className={cn(
@@ -107,7 +112,8 @@ export function FlipSignals() {
                                 ? "border-[#0158e6]/40 shadow-xl shadow-blue-500/20"
                                 : "border-ink/10 lg:opacity-60 lg:grayscale-[0.5] hover:opacity-100 hover:grayscale-0"
                         )}
-                        onMouseEnter={() => setActiveBox(1)}
+                        onMouseEnter={() => setHovered(1)}
+                        onMouseLeave={() => setHovered(null)}
                     >
                         <div className={cn(
                             "w-16 h-16 rounded-3xl border flex items-center justify-center mb-10 transition-all duration-500",

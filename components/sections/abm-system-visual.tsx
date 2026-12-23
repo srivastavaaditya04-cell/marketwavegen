@@ -143,7 +143,7 @@ export function OperatingSystemVisual({ activeStep }: { activeStep: number | nul
                     />
                 </svg>
 
-                <span className="relative z-10 text-ink font-black text-[8px] md:text-sm tracking-tighter uppercase leading-none text-center">
+                <span className="relative z-10 text-white font-black text-[8px] md:text-sm tracking-tighter uppercase leading-none text-center">
                     Intent<br />Engine™
                 </span>
             </motion.div>

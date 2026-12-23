@@ -4,11 +4,15 @@ import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { motion } from "framer-motion";
 import { aiOrchestrationCards } from "@/data";
+import { figuresSource } from "@/data/solutions-data";
+import { useScrollStep } from "@/components/site/use-scroll-step";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
 export function AiOrchestration() {
-    const [activeIdx, setActiveIdx] = useState<number | null>(null);
+    const [tappedIdx, setActiveIdx] = useState<number | null>(null);
+    const [cardsRef, scrolledIdx] = useScrollStep<HTMLDivElement>(aiOrchestrationCards.length, 768, ["start 75%", "end 25%"]);
+    const activeIdx = scrolledIdx ?? tappedIdx;
 
     return (
         <Section className="relative overflow-hidden">
@@ -49,7 +53,7 @@ export function AiOrchestration() {
                         <span className="text-xs md:text-sm font-semibold text-ink/75 tracking-wider uppercase">What the System Handles</span>
                     </motion.div>
 
-                    <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+                    <div ref={cardsRef} className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
                         {aiOrchestrationCards.map((card, i) => (
                             <motion.div
                                 key={i}
@@ -94,6 +98,8 @@ export function AiOrchestration() {
                     </div>
                 </div>
 
+                <p className="-mt-6 text-sm text-ink/60">{figuresSource}</p>
+
                 {/* Business Impact Section */}
                 <motion.div
                     initial={{ opacity: 0, y: 40 }}
@@ -102,19 +108,19 @@ export function AiOrchestration() {
                     className="mt-16 md:mt-24"
                 >
                     <div className="relative p-6 md:p-12 rounded-[32px] md:rounded-[40px] bg-gradient-to-br from-[#0158e6]/10 to-transparent border border-[#0158e6]/20 backdrop-blur-md">
-                        <div className="flex flex-col lg:flex-row items-center gap-8 md:gap-16">
-                            <div className="space-y-4 text-center lg:text-left flex-1">
+                        <div className="flex flex-col xl:flex-row items-center gap-8 md:gap-16">
+                            <div className="space-y-4 text-center xl:text-left flex-1">
                                 <h4 className="text-lg md:text-2xl font-bold text-brand-cyan uppercase tracking-wider">Business Impact</h4>
                                 <p className="text-base md:text-3xl font-medium text-ink leading-tight">
                                     Pilot programs show <span className="text-brand-yellow font-bold">reduced time-to-first-meeting</span> and <span className="text-brand-yellow font-bold">higher meeting acceptance rates</span>.
                                 </p>
                             </div>
-                            <div className="grid grid-cols-2 gap-4 md:gap-8 shrink-0 w-full lg:w-auto">
-                                <div className="text-center p-4 rounded-2xl bg-ink/5 border border-ink/10 lg:bg-transparent lg:border-0">
+                            <div className="grid grid-cols-2 gap-4 md:gap-8 shrink-0 w-full xl:w-auto">
+                                <div className="text-center p-4 rounded-2xl bg-ink/5 border border-ink/10 xl:bg-transparent xl:border-0">
                                     <div className="text-2xl md:text-5xl font-black text-brand-yellow">↓ Time</div>
                                     <div className="text-[10px] md:text-xs text-ink/60 mt-2 uppercase tracking-widest">Meeting Speed</div>
                                 </div>
-                                <div className="text-center p-4 rounded-2xl bg-ink/5 border border-ink/10 lg:bg-transparent lg:border-0">
+                                <div className="text-center p-4 rounded-2xl bg-ink/5 border border-ink/10 xl:bg-transparent xl:border-0">
                                     <div className="text-2xl md:text-5xl font-black text-brand-cyan">↑ Accept</div>
                                     <div className="text-[10px] md:text-xs text-ink/60 mt-2 uppercase tracking-widest">Acceptance Rate</div>
                                 </div>

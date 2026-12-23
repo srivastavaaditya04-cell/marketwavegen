@@ -96,7 +96,7 @@ export const InfiniteMovingCards = ({
                         <img
                             src={item.logo}
                             alt={item.name}
-                            className="max-w-[80%] max-h-[70%] object-contain"
+                            className={cn("max-w-[80%] max-h-[70%] object-contain", item.name === "Amazon" && "logo-black-text")}
                         />
                     </li>
                 ))}

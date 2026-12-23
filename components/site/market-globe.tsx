@@ -81,7 +81,7 @@ function along(a: Vec, b: Vec, t: number): Vec {
     const angle = Math.acos(Math.min(1, Math.max(-1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])));
     const p = Math.sin((1 - t) * angle) / Math.sin(angle);
     const q = Math.sin(t * angle) / Math.sin(angle);
-    const up = 1 + Math.sin(Math.PI * t) * Math.min(0.28, angle * 0.16);
+    const up = 1 + Math.sin(Math.PI * t) * Math.min(0.2, angle * 0.16);
     return [(a[0] * p + b[0] * q) * up, (a[1] * p + b[1] * q) * up, (a[2] * p + b[2] * q) * up];
 }
 

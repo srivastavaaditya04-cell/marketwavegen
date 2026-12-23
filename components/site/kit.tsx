@@ -109,7 +109,7 @@ export function ZigZag({ index, id, visual, children }: { index: number; id?: st
         <section id={id} className={cn("scroll-mt-28 flex flex-col md:flex-row items-center gap-10 md:gap-12 lg:gap-20", !even && "md:flex-row-reverse")}>
             <Reveal from={even ? "left" : "right"} className="flex-1 min-w-0 w-full space-y-6 md:space-y-8">
                 <div className="flex items-center gap-4" aria-hidden>
-                    <span className="text-4xl md:text-5xl font-bold text-ink/15">0{index + 1}</span>
+                    <span className="text-4xl md:text-5xl font-bold text-ink/15">{String(index + 1).padStart(2, "0")}</span>
                     <span className="h-px bg-ink/10 flex-1" />
                 </div>
                 {children}

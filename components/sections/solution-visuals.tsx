@@ -9,14 +9,14 @@ export const DataVisual = () => (
         {/* Glow behind */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-[#0158e6]/20 blur-3xl rounded-full" />
 
-        <div className="space-y-3 relative z-10 max-w-[80%] mx-auto">
+        <div className="space-y-3 md:max-lg:space-y-1.5 relative z-10 max-w-[80%] mx-auto">
             {["Identity Verified", "Email Validated", "Phone Confirmed", "Consent Logged"].map((item, idx) => (
                 <motion.div
                     key={idx}
                     initial={{ opacity: 0, x: -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     transition={{ delay: idx * 0.1 }}
-                    className="flex items-center gap-3 bg-ink/5 border border-ink/5 p-3 rounded-lg backdrop-blur-sm"
+                    className="flex items-center gap-3 bg-ink/5 border border-ink/5 p-3 md:max-lg:p-1.5 rounded-lg backdrop-blur-sm"
                 >
                     <div className="w-6 h-6 rounded-full bg-green-500/20 flex items-center justify-center border border-green-500/30">
                         <Check className="w-3 h-3 text-green-400" />
@@ -30,9 +30,9 @@ export const DataVisual = () => (
             initial={{ scale: 0.8, opacity: 0 }}
             whileInView={{ scale: 1, opacity: 1 }}
             transition={{ delay: 0.5, type: "spring" }}
-            className="absolute -right-6 -bottom-6 bg-[#0158e6] p-4 rounded-tl-2xl border-t border-l border-ink/20 shadow-2xl"
+            className="absolute right-0 bottom-0 bg-[#0158e6] p-4 rounded-tl-2xl border-t border-l border-ink/20 shadow-2xl"
         >
-            <ShieldCheck className="w-8 h-8 text-ink" />
+            <ShieldCheck className="w-8 h-8 text-white" />
         </motion.div>
     </div>
 );

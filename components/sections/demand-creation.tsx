@@ -61,7 +61,7 @@ export function DemandCreation() {
                     {/* Visual Side: Sticky for both */}
                     <div className="sticky top-16 md:top-20 lg:top-40 z-30 w-full lg:w-1/2 lg:self-start h-fit flex items-center justify-center lg:py-10 order-1">
                         {/* Mobile Compact Visual Header - Snappy & Contained */}
-                        <div className="lg:hidden flex items-center justify-between w-[94%] mx-auto bg-page/98 backdrop-blur-3xl border border-ink/10 py-4 px-6 mt-2 rounded-3xl shadow-[0_30px_60px_-15px_rgba(0,0,0,0.9)] overflow-hidden">
+                        <div className="lg:hidden flex items-center justify-between w-[94%] mx-auto bg-page/98 backdrop-blur-3xl border border-ink/10 py-4 px-6 mt-2 rounded-3xl shadow-[0_30px_60px_-15px_var(--deep-shadow)] overflow-hidden">
                             <div className="flex flex-col gap-1">
                                 <div className="flex items-center gap-1.5">
                                     <div className="w-1.5 h-1.5 rounded-full bg-[#33b5ff] shadow-[0_0_8px_#33b5ff]" />

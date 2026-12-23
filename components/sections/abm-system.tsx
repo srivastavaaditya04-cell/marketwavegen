@@ -3,7 +3,9 @@
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { motion } from "framer-motion";
+import { figuresSource } from "@/data/solutions-data";
 import { abmSteps } from "@/data";
+import { useScrollStep } from "@/components/site/use-scroll-step";
 import { useState, useEffect } from "react";
 import { OperatingSystemVisual } from "./abm-system-visual";
 import { cn } from "@/lib/utils";
@@ -20,8 +22,9 @@ export function AbmSystem() {
         return () => window.removeEventListener('resize', handleResize);
     }, []);
 
-    // Use hoveredIdx on desktop, activeIdx on mobile
-    const currentStep = hoveredIdx !== null ? hoveredIdx : activeIdx;
+    // Desktop: scrolling lights the cards in turn and hovering picks one. Mobile: activeIdx.
+    const [stepsRef, scrolledIdx] = useScrollStep<HTMLDivElement>(abmSteps.length, 1024);
+    const currentStep = hoveredIdx ?? (isMobile ? activeIdx : scrolledIdx);
 
     return (
         <Section className="relative overflow-visible">
@@ -56,15 +59,15 @@ export function AbmSystem() {
                 </div>
 
                 <div className="lg:grid lg:grid-cols-2 gap-8 lg:gap-32 lg:items-start relative max-w-full">
-                    {/* Interactive Visual - Sticky on mobile only, static on desktop */}
-                    <div className="sticky lg:static top-[72px] z-30 w-full lg:w-auto h-fit py-4 lg:py-0 lg:order-2 px-4 lg:px-0 lg:mt-0">
+                    {/* Interactive Visual - stays in view while the steps scroll */}
+                    <div className="sticky top-[72px] lg:top-32 lg:self-start z-30 w-full lg:w-auto h-fit bg-page lg:bg-transparent [mask-image:linear-gradient(to_bottom,black_88%,transparent)] lg:[mask-image:none] py-4 lg:py-0 lg:order-2 px-4 lg:px-0 lg:mt-0">
                         <div className="w-full flex justify-center scale-75 sm:scale-90 lg:scale-100 transition-transform duration-500">
                             <OperatingSystemVisual activeStep={currentStep} />
                         </div>
                     </div>
 
                     {/* Content Steps - Scrolling Component */}
-                    <div className="space-y-32 lg:space-y-6 lg:order-1 pb-[60vh] lg:pb-0 w-full px-4 lg:px-0 mt-8 lg:mt-0">
+                    <div ref={stepsRef} className="space-y-32 lg:space-y-10 lg:order-1 pb-[60vh] lg:pb-0 w-full px-4 lg:px-0 mt-8 lg:mt-0">
                         {abmSteps.map((item, i) => (
                             <motion.div
                                 key={i}
@@ -72,12 +75,12 @@ export function AbmSystem() {
                                 animate={{
                                     opacity: isMobile
                                         ? (currentStep === i ? 1 : 0.05)
-                                        : (hoveredIdx === i ? 1 : (hoveredIdx !== null ? 0.4 : 0.6)),
-                                    scale: isMobile ? (currentStep === i ? 1 : 0.95) : (hoveredIdx === i ? 1.02 : 1),
+                                        : (currentStep === i ? 1 : (currentStep !== null ? 0.4 : 0.6)),
+                                    scale: isMobile ? (currentStep === i ? 1 : 0.95) : (currentStep === i ? 1.02 : 1),
                                     y: isMobile ? (currentStep === i ? 0 : 10) : 0,
                                     pointerEvents: (isMobile && currentStep !== i) ? "none" : "auto"
                                 }}
-                                viewport={{ amount: 0.1, margin: "-40% 0px -30% 0px" }}
+                                viewport={{ amount: 0.1, margin: "-54% 0px -14% 0px" }}
                                 onViewportEnter={() => {
                                     if (isMobile) setActiveIdx(i);
                                 }}
@@ -117,6 +120,8 @@ export function AbmSystem() {
                         ))}
                     </div>
                 </div>
+
+                <p className="mt-6 text-sm text-ink/60">{figuresSource}</p>
 
                 <div className="mt-16 md:mt-24 border-t border-ink/10 pt-8 md:pt-12">
                     <h3 className="text-ink font-bold uppercase tracking-widest text-xs mb-4">Result</h3>
