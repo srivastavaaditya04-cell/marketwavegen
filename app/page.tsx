@@ -4,7 +4,7 @@ import { Container } from "@/components/ui/container";
 import { BackgroundBeams } from "@/components/ui/background-beams";
 import { Accent, Band, CtaLink, FaqBand, Heading, TextLink } from "@/components/site/kit";
 import { CycleSteps, Reveal } from "@/components/site/motion";
-import { BarsPanel, ChecklistPanel, ConversationPanel, HubPanel, LiveIcon, PeoplePanel, type Move } from "@/components/site/visuals";
+import { AdaptPanel, BarsPanel, ChecklistPanel, ConversationPanel, HubPanel, LiveIcon, PeoplePanel, type Move } from "@/components/site/visuals";
 import { MarketGlobe } from "@/components/site/market-globe";
 import { CampaignForm } from "@/components/site/campaign-form";
 import { AiOrchestration } from "@/components/sections/ai-orchestration";
@@ -199,7 +199,7 @@ export default function Home() {
             {/* 6. Global execution */}
             <Band glow="wash">
                 <div className="grid lg:grid-cols-2 gap-10 lg:gap-20 items-center">
-                    <MarketGlobe className="max-w-[34rem] mx-auto" />
+                    <Reveal from="scale" className="w-full aspect-[4/3] max-w-xl mx-auto"><AdaptPanel labels={["Language", "Tone", "Timing"]} /></Reveal>
                     <div>
                         <Heading className="mb-8 [&_h2]:md:text-5xl">Campaigns that <Accent tone="cool">travel across markets.</Accent></Heading>
                         <Reveal><p className="text-lg md:text-xl text-ink/65 leading-relaxed border-l-2 border-[#0158e6] pl-6 md:pl-8">We run programs across regions and adapt language, tone and timing to each market. Regional data and outreach requirements are mapped before a campaign launches, not after.</p></Reveal>

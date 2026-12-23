@@ -1,5 +1,5 @@
 import {
-    BarChart3, Check, FileText, Mail, Mic, MousePointer2, Search, Send, ShieldCheck, User, Users, type LucideIcon,
+    AudioLines, BarChart3, Check, Clock, FileText, Languages, Mail, Mic, MousePointer2, Search, Send, ShieldCheck, User, Users, type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -65,6 +65,30 @@ export function ChecklistPanel({ labels, icon: Icon = ShieldCheck }: { labels: s
             <span className="absolute right-0 bottom-0 bg-[#0158e6] p-4 md:p-5 rounded-tl-3xl text-white">
                 <Icon className="w-7 h-7 md:w-8 md:h-8 a-nudge" />
             </span>
+        </Panel>
+    );
+}
+
+/** Three settings that light up one after another. */
+export function AdaptPanel({ labels }: { labels: [string, string, string] }) {
+    const icons = [Languages, AudioLines, Clock];
+    return (
+        <Panel>
+            <div className="absolute h-[92%] aspect-square rounded-full border border-dashed border-ink/20 a-spin" />
+            <div className="relative w-[86%] max-w-md space-y-3 md:space-y-4">
+                {labels.map((l, i) => {
+                    const Icon = icons[i];
+                    return (
+                        <div key={l} className="vis-chip a-row flex items-center gap-4 border p-3 md:p-4 rounded-2xl" style={s(i * 1.45)}>
+                            <span className="w-11 h-11 md:w-14 md:h-14 rounded-xl bg-[#0158e6] text-white flex items-center justify-center shrink-0 a-beat" style={s(i * 1.45)}><Icon className="w-5 h-5 md:w-7 md:h-7" strokeWidth={1.7} /></span>
+                            <span className="flex-1 min-w-0">
+                                <span className="block text-base md:text-lg font-bold">{l}</span>
+                                <span className="mt-2 block h-1.5 rounded-full bg-ink/10 overflow-hidden"><i className={cn("block h-full rounded-full a-fill", i === 1 ? "bg-[#efef39]" : "bg-[#33b5ff]")} style={s(i * 1.1)} /></span>
+                            </span>
+                        </div>
+                    );
+                })}
+            </div>
         </Panel>
     );
 }
