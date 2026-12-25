@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, BadgeCheck, Crosshair, Eye, FileText, Layers, Megaphone, PhoneCall, ShieldCheck, Target, Users } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BadgeCheck, Crosshair, Eye, FileText, Layers, Megaphone, PhoneCall, Radar, ShieldCheck, Target, Users } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { BackgroundBeams } from "@/components/ui/background-beams";
 import { Accent, Band, CtaLink, FaqBand, Heading, TextLink } from "@/components/site/kit";
@@ -11,7 +11,7 @@ import { AiOrchestration } from "@/components/sections/ai-orchestration";
 import { AbmSystem } from "@/components/sections/abm-system";
 import { FlipSignals } from "@/components/sections/flip-signals";
 import { DemandCreation } from "@/components/sections/demand-creation";
-import { HomeProducts, HomeProof } from "@/components/sections/home-products";
+import { HomeProof } from "@/components/sections/home-proof";
 import { TrustedBrands } from "@/components/sections/trusted-brands";
 import { CONTACT_PATH } from "@/lib/paths";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -106,10 +106,6 @@ export default function Home() {
                 </Container>
             </section>
 
-            {/* Products and proof: designs in the document of 24 Dec 2026 */}
-            <HomeProducts />
-            <HomeProof />
-
             {/* 2. Core value proposition */}
             <Band glow="split">
                 <Heading className="mb-12 md:mb-16">Demand generation that <br className="hidden md:block" /><Accent tone="warm">stands up to scrutiny.</Accent></Heading>
@@ -163,18 +159,40 @@ export default function Home() {
                 </div>
             </Band>
 
-            {/* 5. Technology and intelligence. The three product cards moved up into HomeProducts. */}
+            {/* 5. Technology and intelligence: ConvrsAI first, then IntentPulse and Mantech Mark */}
             <Band glow="cyan">
-                <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-                    <div>
-                        <Heading className="mb-8 [&_h2]:md:text-5xl">Technology that supports the work. <Accent tone="cool">People stay accountable for it.</Accent></Heading>
-                        <Reveal>
-                            <p className="text-lg md:text-xl text-ink/65 leading-relaxed mb-8">Mantech Mark, our signal intelligence platform, supports validation and prioritization. ConvrsAI supports validation and AI-assisted email and voice qualification. Both operate inside processes that people supervise.</p>
-                            <TextLink href="/technology">Explore our technology</TextLink>
-                        </Reveal>
-                    </div>
-                    <Reveal from="scale" delay={0.2} className="w-full aspect-[4/3] max-w-xl mx-auto"><ConversationPanel labels={["Email", "Voice"]} /></Reveal>
+                <Heading className="mb-8 [&_h2]:md:text-5xl">Technology that supports the work. <Accent tone="cool">People stay accountable for it.</Accent></Heading>
+                <Reveal><p className="max-w-3xl text-lg md:text-xl text-ink/65 leading-relaxed mb-12 md:mb-16">
+                    Mantech Mark, our signal intelligence platform, supports validation and prioritization. ConvrsAI supports validation and AI-assisted email and voice qualification. Both operate inside processes that people supervise.
+                </p></Reveal>
+                <Reveal className="mb-8 md:mb-10">
+                    <h3 className="text-2xl md:text-3xl font-bold mb-3">Three tools behind every campaign</h3>
+                    <p className="max-w-3xl text-lg text-ink/65 leading-relaxed">Use them as part of a Market Wavegen programme, from finding the account to handing over the lead.</p>
+                </Reveal>
+                <Reveal>
+                    <Link href="/convrs-ai" className="group grid lg:grid-cols-2 items-center gap-8 lg:gap-12 rounded-[32px] md:rounded-[40px] border panel-tech p-6 md:p-12 mb-6 md:mb-8">
+                        <div>
+                            <h3 className="text-4xl md:text-6xl font-bold tracking-tighter mb-5">Convrs<span className="text-brand-cyan">AI</span></h3>
+                            <p className="text-lg md:text-2xl text-ink/80 leading-relaxed font-light">Checks every lead by research, email and an AI voice call, before your sales team spends time on it.</p>
+                            <p className="mt-5 text-base md:text-lg text-ink/65 leading-relaxed">Your team gets the call summary, the interest level and any objections.</p>
+                        </div>
+                        <div className="aspect-[4/3]"><ConversationPanel labels={["Email", "Voice"]} /></div>
+                    </Link>
+                </Reveal>
+                <div className="grid md:grid-cols-2 gap-6 md:gap-8">
+                    <Reveal className="h-full"><Link href="/intentpulse" className="block group glass glass-hover h-full rounded-[32px] md:rounded-[40px] p-8 md:p-10 transition-all duration-500">
+                        <LiveIcon icon={Eye} tone="yellow" move="look" className="mb-8" />
+                        <h3 className="text-2xl md:text-3xl font-bold mb-3">IntentPulse</h3>
+                        <p className="text-lg text-ink/65 font-light">Shows who clicked your campaign email and what they did on the landing page.</p>
+                        <p className="mt-4 text-base text-ink/65 leading-relaxed">Scroll depth, clicks, time on page and a Hot, Warm or Cold score.</p>
+                    </Link></Reveal>
+                    <Reveal delay={0.1} className="h-full"><div className="group glass glass-hover h-full rounded-[32px] md:rounded-[40px] p-8 md:p-10 transition-all duration-500">
+                        <LiveIcon icon={Radar} move="spin" className="mb-8" />
+                        <h3 className="text-2xl md:text-3xl font-bold mb-3">Mantech Mark™</h3>
+                        <p className="text-lg text-ink/65 font-light">Reads 32 million buyer signals a day to find companies that are researching, comparing or close to renewal. It decides who we contact, and when.</p>
+                    </div></Reveal>
                 </div>
+                <div className="mt-10"><TextLink href="/technology">Explore our technology</TextLink></div>
             </Band>
 
             {/* Sections kept from the original home page (feedback of 23 Dec 2026) */}
@@ -238,6 +256,9 @@ export default function Home() {
                     </div>
                 </Reveal>
             </Band>
+
+            {/* IBM result, from the document of 24 Dec 2026 */}
+            <HomeProof />
 
             <TrustedBrands />
 

@@ -1,5 +1,5 @@
 import { Container } from "@/components/ui/container";
-import { Accent, Band, Heading, PageShell } from "@/components/site/kit";
+import { Accent, Band, Heading, PageHero, PageShell } from "@/components/site/kit";
 import { Heatmap } from "@/components/site/heatmap";
 import { Reveal } from "@/components/site/motion";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -27,15 +27,12 @@ const levels = [
 export default function IntentPulsePage() {
     return (
         <PageShell>
+            <PageHero
+                title={<><span className="block text-xl md:text-2xl text-brand-cyan mb-5">IntentPulse</span>See what people do <br className="hidden md:block" /><Accent>after they click your email</Accent></>}
+                lead="Find out which parts of your landing page they read, what they clicked and who to call first."
+            />
             <Container className="pb-16 md:pb-24">
-                <Reveal>
-                    <p className="text-xl md:text-2xl font-bold text-brand-cyan mb-5">IntentPulse</p>
-                    <div className="grid lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] gap-7 lg:gap-16 items-end mb-12 md:mb-16">
-                        <h1 className="text-4xl md:text-6xl font-bold leading-[1.08]">See what people do <Accent>after they click your email</Accent></h1>
-                        <p className="text-lg md:text-xl text-ink/70 leading-relaxed">Find out which parts of your landing page they read, what they clicked and who to call first.</p>
-                    </div>
-                </Reveal>
-                <Reveal from="scale" delay={0.15} className="max-w-6xl mx-auto"><Heatmap /></Reveal>
+                <Reveal from="scale" delay={0.15}><Heatmap /></Reveal>
             </Container>
 
             <Band glow="wash" className="md:py-20">

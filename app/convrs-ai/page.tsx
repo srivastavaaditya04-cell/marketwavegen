@@ -37,7 +37,7 @@ export default function ConvrsAiPage() {
                 </Reveal>
                 <Reveal from="scale" delay={0.2}>
                     <div className="rounded-[32px] bg-white text-[#0b1220] border border-[#0158e6]/20 shadow-[0_30px_80px_-30px_rgba(51,181,255,0.6)] p-6 sm:p-9 max-w-xl lg:ml-auto">
-                        <p className="text-2xl font-bold">Priya Nair</p>
+                        <p className="text-2xl font-bold">Emily Carter</p>
                         <p className="text-[#4b5563] mb-6">IT Director, Example Logistics</p>
                         <dl>
                             {checks.map(([k, v]) => (
