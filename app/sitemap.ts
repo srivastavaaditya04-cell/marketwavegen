@@ -12,6 +12,8 @@ const STATIC_PAGES: Array<{ path: string; priority: number; changeFrequency: Met
     { path: "/our-services", priority: 0.9, changeFrequency: "monthly" },
     { path: "/solutions", priority: 0.9, changeFrequency: "monthly" },
     { path: "/technology", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/convrs-ai", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/intentpulse", priority: 0.8, changeFrequency: "monthly" },
     { path: "/how-we-work", priority: 0.8, changeFrequency: "monthly" },
     { path: "/trust-and-compliance", priority: 0.6, changeFrequency: "monthly" },
     { path: "/resources", priority: 0.7, changeFrequency: "weekly" },

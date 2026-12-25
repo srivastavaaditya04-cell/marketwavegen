@@ -1,19 +1,60 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { Fragment, useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
-import { Menu, X, ChevronDown, BookOpen, FileText, Newspaper } from "lucide-react";
+import { Menu, X, ChevronDown, BookOpen, Eye, FileText, Newspaper, PhoneCall, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 
+type MenuLink = { name: string; href: string; icon: LucideIcon };
+
+/** Desktop menu item with a panel of links that opens on hover or keyboard focus. */
+function Dropdown({ name, href, links, active }: { name: string; href: string; links: MenuLink[]; active: boolean }) {
+    const [open, setOpen] = useState(false);
+    return (
+        <div
+            className="relative"
+            onClick={() => setOpen(false)}
+            onMouseEnter={() => setOpen(true)}
+            onMouseLeave={() => setOpen(false)}
+            onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}
+        >
+            <Link
+                href={href}
+                onFocus={() => setOpen(true)}
+                className={cn(
+                    "flex items-center gap-1 text-sm font-bold uppercase tracking-wider whitespace-nowrap transition-colors h-full py-2",
+                    active ? "text-brand-cyan" : "text-ink/70 hover:text-brand-cyan"
+                )}
+            >
+                {name}
+                <ChevronDown className={cn("w-4 h-4 transition-transform duration-300", open ? "rotate-180" : "")} />
+            </Link>
+            <div className={cn(
+                "absolute top-full left-1/2 -translate-x-1/2 pt-4 w-72 transition-all duration-300 ease-out",
+                open ? "opacity-100 translate-y-0 pointer-events-auto" : "invisible opacity-0 -translate-y-2 pointer-events-none"
+            )}>
+                <div className="bg-page/95 backdrop-blur-xl border border-ink/10 rounded-2xl p-4 shadow-2xl flex flex-col gap-2">
+                    {links.map((link) => (
+                        <Link key={link.name} href={link.href} className="flex items-center gap-4 p-3 rounded-xl hover:bg-ink/5 transition-colors group/item">
+                            <span className="w-10 h-10 rounded-lg bg-ink/5 flex items-center justify-center group-hover/item:bg-[#0158e6]/20 group-hover/item:text-brand-cyan transition-colors"><link.icon size={20} /></span>
+                            {/* Product names keep their own capitals */}
+                            <span className={cn("text-sm font-bold text-ink tracking-wider", name === "Resources" && "uppercase")}>{link.name}</span>
+                        </Link>
+                    ))}
+                </div>
+            </div>
+        </div>
+    );
+}
+
 export function Navbar() {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-    const [isResourcesOpen, setIsResourcesOpen] = useState(false);
     const [isMobileResourcesOpen, setIsMobileResourcesOpen] = useState(false);
     const pathname = usePathname();
 
@@ -23,7 +64,6 @@ export function Navbar() {
         if (target) target.scrollIntoView({ behavior: "instant" }); // a smooth scroll is cancelled while the page loads
         else window.scrollTo(0, 0);
         setIsMobileMenuOpen(false);
-        setIsResourcesOpen(false);
     }, [pathname]);
 
     useEffect(() => {
@@ -45,6 +85,10 @@ export function Navbar() {
         { name: "Blog", href: "/blogs", icon: Newspaper },
         { name: "Case Studies", href: "/case-study", icon: FileText },
         { name: "White Papers", href: "/white-papers", icon: BookOpen },
+    ];
+    const productLinks: MenuLink[] = [
+        { name: "ConvrsAI", href: "/convrs-ai", icon: PhoneCall },
+        { name: "IntentPulse", href: "/intentpulse", icon: Eye },
     ];
     const resourcesActive = pathname.startsWith("/resources") || resourceLinks.some((link) => pathname.startsWith(link.href));
 
@@ -72,8 +116,10 @@ export function Navbar() {
                         />
                     </Link>
                     {/* Desktop Nav */}
-                    <div className="hidden xl:flex items-center gap-6 2xl:gap-8">
-                        {navLinks.map((link) => (
+                    <div className="hidden xl:flex items-center gap-4 min-[1400px]:gap-6 2xl:gap-8">
+                        {navLinks.map((link) => link.href === "/technology" ? (
+                            <Dropdown key={link.name} name={link.name} href={link.href} links={productLinks} active={pathname === link.href || productLinks.some((p) => pathname === p.href)} />
+                        ) : (
                             <Link
                                 key={link.name}
                                 href={link.href}
@@ -86,53 +132,10 @@ export function Navbar() {
                             </Link>
                         ))}
 
-                        {/* Resources Dropdown */}
-                        <div
-                            className="relative group/dropdown"
-                            onMouseEnter={() => setIsResourcesOpen(true)}
-                            onMouseLeave={() => setIsResourcesOpen(false)}
-                        >
-                            <Link
-                                href="/resources"
-                                onFocus={() => setIsResourcesOpen(true)}
-                                className={cn(
-                                    "flex items-center gap-1 text-sm font-bold uppercase tracking-wider whitespace-nowrap transition-colors h-full py-2",
-                                    resourcesActive ? "text-brand-cyan" : "text-ink/70 hover:text-brand-cyan"
-                                )}
-                            >
-                                Resources
-                                <ChevronDown className={cn("w-4 h-4 transition-transform duration-300", isResourcesOpen ? "rotate-180" : "")} />
-                            </Link>
-
-                            {/* Dropdown Menu */}
-                            <div className={cn(
-                                "absolute top-full left-1/2 -translate-x-1/2 pt-4 w-72 transition-all duration-300 ease-out",
-                                isResourcesOpen ? "opacity-100 translate-y-0 pointer-events-auto" : "invisible opacity-0 -translate-y-2 pointer-events-none"
-                            )}>
-                                <div className="bg-page/95 backdrop-blur-xl border border-ink/10 rounded-2xl p-4 shadow-2xl">
-                                    <div className="flex flex-col gap-2">
-                                        {resourceLinks.map((link) => (
-                                            <Link
-                                                key={link.name}
-                                                href={link.href}
-                                                className="flex items-center gap-4 p-3 rounded-xl hover:bg-ink/5 transition-colors group/item"
-                                            >
-                                                <div className="w-10 h-10 rounded-lg bg-ink/5 flex items-center justify-center group-hover/item:bg-[#0158e6]/20 group-hover/item:text-brand-cyan transition-colors">
-                                                    <link.icon size={20} />
-                                                </div>
-                                                <div>
-                                                    <div className="text-sm font-bold text-ink uppercase tracking-wider">{link.name}</div>
-                                                </div>
-                                            </Link>
-                                        ))}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        <Dropdown name="Resources" href="/resources" links={resourceLinks} active={resourcesActive} />
 
                         <Link
                             href={aboutLink.href}
-                            onFocus={() => setIsResourcesOpen(false)}
                             className={cn(
                                 "text-sm font-bold uppercase tracking-wider whitespace-nowrap transition-colors",
                                 pathname === aboutLink.href ? "text-brand-cyan" : "text-ink/70 hover:text-brand-cyan"
@@ -169,8 +172,8 @@ export function Navbar() {
                 <div className="absolute top-full left-0 right-0 bg-page border-b border-ink/10 p-6 xl:hidden max-h-[80vh] overflow-y-auto">
                     <div className="flex flex-col gap-6">
                         {navLinks.map((link) => (
+                            <Fragment key={link.name}>
                             <Link
-                                key={link.name}
                                 href={link.href}
                                 className={cn(
                                     "text-xl font-bold uppercase transition-colors",
@@ -180,6 +183,16 @@ export function Navbar() {
                             >
                                 {link.name}
                             </Link>
+                            {link.href === "/technology" && (
+                                <div className="flex flex-col gap-4 pl-4 -mt-2 border-l border-ink/10">
+                                    {productLinks.map((p) => (
+                                        <Link key={p.name} href={p.href} onClick={() => setIsMobileMenuOpen(false)} className={cn("flex items-center gap-3 text-lg font-bold transition-colors", pathname === p.href ? "text-brand-cyan" : "text-ink/70")}>
+                                            <p.icon size={20} className="text-brand-cyan" />{p.name}
+                                        </Link>
+                                    ))}
+                                </div>
+                            )}
+                            </Fragment>
                         ))}
 
                         {/* Mobile Resources Accordion */}

@@ -122,3 +122,20 @@ function VisualStack({ visuals, active }: { visuals: React.ReactNode[]; active: 
         </div>
     );
 }
+
+/** A result bar that grows to its value once, when it scrolls into view. */
+export function GrowBar({ value, className, delay = 0 }: { value: number; className?: string; delay?: number }) {
+    return (
+        <MotionConfig reducedMotion="user">
+            <motion.span
+                aria-hidden
+                initial={{ scaleX: 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.1, delay, ease: "easeOut" }}
+                style={{ width: `${value}%`, transformOrigin: "left" }}
+                className={cn("block h-full rounded-full", className)}
+            />
+        </MotionConfig>
+    );
+}
