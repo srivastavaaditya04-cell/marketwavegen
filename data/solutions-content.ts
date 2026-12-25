@@ -55,7 +55,7 @@ export const solutionItems = [
         title: "See and explain campaign performance",
         forWho: "Marketing operations and demand leaders who must report to sales and finance.",
         challenge: "Marketing and sales measure different outcomes, and campaign data lives in several places.",
-        approach: "We agree stage definitions at the start, report in a common format and hold regular reviews. IntentPulse is under development; see Technology.",
+        approach: "We agree stage definitions at the start, report in a common format and hold regular reviews. IntentPulse: see Technology.",
         services: ["marketing-technology", "demand-generation-programs"],
         expect: "Reporting that sales and marketing can read the same way.",
         cta: "Request a Consultation",

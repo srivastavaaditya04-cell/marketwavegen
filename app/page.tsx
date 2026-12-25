@@ -158,7 +158,7 @@ export default function Home() {
                 </div>
             </Band>
 
-            {/* 5. Technology and intelligence: ConvrsAI first, IntentPulse as a preview, then Mantech Mark */}
+            {/* 5. Technology and intelligence: ConvrsAI first, then IntentPulse and Mantech Mark */}
             <Band glow="cyan">
                 <Heading className="mb-8 [&_h2]:md:text-5xl">Technology that supports the work. <Accent tone="cool">People stay accountable for it.</Accent></Heading>
                 <Reveal><p className="max-w-3xl text-lg md:text-xl text-ink/65 leading-relaxed mb-12 md:mb-16">
@@ -176,10 +176,7 @@ export default function Home() {
                 <div className="grid md:grid-cols-2 gap-6 md:gap-8">
                     <Reveal className="h-full"><div className="group glass glass-hover h-full rounded-[32px] md:rounded-[40px] p-8 md:p-10 transition-all duration-500">
                         <LiveIcon icon={Eye} tone="yellow" move="look" className="mb-8" />
-                        <div className="flex flex-wrap items-center gap-3 mb-3">
-                            <h3 className="text-2xl md:text-3xl font-bold">IntentPulse</h3>
-                            <span className="rounded-full bg-[#efef39] text-black text-sm font-semibold px-3 py-0.5">Preview</span>
-                        </div>
+                        <h3 className="text-2xl md:text-3xl font-bold mb-3">IntentPulse</h3>
                         <p className="text-lg text-ink/65 font-light">Prospect Engagement Intelligence.</p>
                     </div></Reveal>
                     <Reveal delay={0.1} className="h-full"><div className="group glass glass-hover h-full rounded-[32px] md:rounded-[40px] p-8 md:p-10 transition-all duration-500">
