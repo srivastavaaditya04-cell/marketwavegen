@@ -73,17 +73,24 @@ export const termsContent = {
             title: "9. Governing Law and Dispute Resolution",
             subsections: [
                 {
-                    title: "United States Location (Miami, Florida)",
-                    content: [
+                    "title": "United States Location (Miami, Florida)",
+                    "content": [
                         "Governing Law and Dispute Resolution",
-                        "These Terms are subject to the jurisdiction of the laws of the United States, with a particular emphasis on the state of Florida. Any disputes arising from or associated with these Terms will be resolved through arbitration, following the regulations outlined by the [Arbitration Association], unless contrary to the requirements of the applicable law."
+                        "These Terms shall be governed by and construed in accordance with the laws of the State of Florida, United States, without regard to its conflict of law principles.",
+                        "Any dispute, controversy, or claim arising out of or relating to these Terms, including their interpretation, performance, breach, or termination, shall first be addressed through good-faith negotiations between the parties.",
+                        "If the dispute cannot be resolved through negotiations, it shall be finally resolved by binding arbitration administered by the American Arbitration Association (AAA) in accordance with its applicable Commercial Arbitration Rules. The arbitration shall take place in Miami-Dade County, Florida, United States, and shall be conducted in English.",
+                        "The arbitral award shall be final and binding upon both parties and may be enforced in any court of competent jurisdiction."
                     ]
                 },
                 {
-                    title: "Indian Location (Pune, Maharashtra, India)",
-                    content: [
+                    "title": "Indian Location (Pune, Maharashtra, India)",
+                    "content": [
                         "Governing Law and Dispute Resolution",
-                        "These Terms are governed by the laws of India, with a focus on the state of Maharashtra, where our location is based in Pune. Any disputes that may arise concerning these Terms will be settled through arbitration, in accordance with the rules established by the [Arbitration Association], unless it conflicts with the mandates of the applicable law."
+                        "These Terms shall be governed by and construed in accordance with the laws of India.",
+                        "Any dispute, controversy, or claim arising out of or relating to these Terms, including their interpretation, performance, breach, or termination, shall first be addressed through good-faith negotiations between the parties.",
+                        "If the dispute cannot be resolved through negotiations, it shall be referred to and finally resolved by arbitration administered by the Mumbai Centre for International Arbitration (MCIA), in accordance with the MCIA Rules in force at the time of commencement of arbitration.",
+                        "The seat and legal place of arbitration shall be Pune, Maharashtra, India. The arbitration proceedings shall be conducted in English by a sole arbitrator appointed in accordance with the applicable MCIA Rules.",
+                        "The arbitral award shall be final and binding on both parties and may be enforced by any court having competent jurisdiction under applicable law."
                     ]
                 }
             ]

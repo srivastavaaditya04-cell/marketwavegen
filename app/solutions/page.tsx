@@ -1,7 +1,10 @@
+import { Fragment } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { PhoneCall } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { Accent, Closing, CtaLink, Label, Outcome, PageHero, PageShell, ZigZag } from "@/components/site/kit";
+import { Accent, Closing, CtaLink, Label, Outcome, PageHero, PageShell, PointsCard, ZigZag } from "@/components/site/kit";
+import { Reveal } from "@/components/site/motion";
 import { BarsPanel, ChecklistPanel, DocumentsPanel, FlowPanel, GlobePanel, PeoplePanel } from "@/components/site/visuals";
 import { DataVisual, EmailVisual, LPVisual, MantechVisual } from "@/components/sections/solution-visuals";
 import { serviceItems } from "@/data/services-content";
@@ -33,8 +36,14 @@ const kept = [
     { id: "01", visual: <DataVisual /> },
     { id: "04", visual: <MantechVisual />, note: figuresSource },
     { id: "06", visual: <LPVisual /> },
-    { id: "07", visual: <EmailVisual />, title: "Hyper-Personalized Email Marketing with OTP verification", extra: "When someone fills in a campaign form, we send a one-time code to their email. The form is accepted only after they enter the code, so the email address is confirmed before the lead reaches your team." },
-].map((k) => ({ ...solutionsData.find((s) => s.id === k.id)!, ...k, title: k.title ?? solutionsData.find((s) => s.id === k.id)!.title, note: k.note, extra: k.extra }));
+    { id: "07", visual: <EmailVisual /> },
+].map((k) => ({ ...solutionsData.find((s) => s.id === k.id)!, ...k, note: k.note }));
+
+// Pictures supplied in "2412 suggestion.docx". The alternative text is each picture's own heading.
+const landingPictures = [
+    { src: "/images/solutions/before-vs-after.png", width: 1016, height: 1426, alt: "Before vs After: From Generic to Hyper-Personalized Landing Pages" },
+    { src: "/images/solutions/static-vs-dynamic.png", width: 972, height: 1032, alt: "Before: Static Landing Page. After: Hyper-Personalized Dynamic Landing Pages" },
+];
 
 export default function SolutionsPage() {
     return (
@@ -85,28 +94,37 @@ export default function SolutionsPage() {
                     </ZigZag>
                 ))}
                 {kept.map((s, i) => (
-                    <ZigZag key={s.id} index={solutionItems.length + i} visual={s.visual}>
+                    <Fragment key={s.id}>
+                    <ZigZag index={solutionItems.length + i} visual={s.visual}>
                         <div>
                             <h2 className="text-3xl md:text-4xl font-bold text-ink leading-tight mb-3">{s.title}</h2>
                             <p className="text-lg text-brand-cyan">{s.subtitle}</p>
                             {s.note && <p className="mt-2 text-sm text-ink/60">{s.note}</p>}
                         </div>
-                        <div className="glass rounded-2xl p-6">
-                            <Label className="mb-4">{s.details.title}</Label>
-                            <ul className="flex flex-wrap gap-2">
-                                {s.details.items.map((item) => (
-                                    <li key={item} className="px-3 py-1.5 bg-page/40 border border-ink/15 rounded-full text-sm text-ink/80">{item}</li>
-                                ))}
-                            </ul>
-                        </div>
-                        {s.extra && (
-                            <div>
-                                <Label tone="yellow">OTP verification</Label>
-                                <p className="text-ink/75 leading-relaxed">{s.extra}</p>
+                        {s.details.items.some((x) => x.length > 45) ? <PointsCard label={s.details.title} items={s.details.items} /> : (
+                            <div className="glass rounded-2xl p-6">
+                                <Label className="mb-4">{s.details.title}</Label>
+                                <ul className="flex flex-wrap gap-2">
+                                    {s.details.items.map((item) => (
+                                        <li key={item} className="px-3 py-1.5 bg-page/40 border border-ink/15 rounded-full text-sm text-ink/80">{item}</li>
+                                    ))}
+                                </ul>
                             </div>
                         )}
                         <Outcome label="You Get">{s.outcome}</Outcome>
                     </ZigZag>
+                    {s.id === "06" && (
+                        <div className="grid md:grid-cols-2 gap-8 lg:gap-12 items-start max-w-5xl mx-auto w-full">
+                            {landingPictures.map((p) => (
+                                <Reveal key={p.src} from="scale">
+                                    <a href={p.src} target="_blank" rel="noopener" className="glass glass-hover block rounded-3xl p-3 md:p-4 transition-all duration-500">
+                                        <Image src={p.src} alt={p.alt} width={p.width} height={p.height} sizes="(min-width: 768px) 30rem, 100vw" className="w-full h-auto rounded-2xl" />
+                                    </a>
+                                </Reveal>
+                            ))}
+                        </div>
+                    )}
+                    </Fragment>
                 ))}
             </Container>
 

@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { Accent, Band, Closing, CtaLink, Heading, PageHero, PageShell, ZigZag } from "@/components/site/kit";
+import { Accent, Band, Closing, CtaLink, Heading, Outcome, PageHero, PageShell, PointsCard, ZigZag } from "@/components/site/kit";
 import { Reveal } from "@/components/site/motion";
 import { ClickPanel, ConversationPanel, FlowPanel, RadarPanel, SearchPanel } from "@/components/site/visuals";
+import { FlipSignalsDetail } from "@/components/sections/flip-signals-detail";
+import { technologyTools } from "@/data/suggestions-2412";
 import { CONTACT_PATH } from "@/lib/paths";
 import { pageMetadata } from "@/lib/page-metadata";
 
@@ -13,15 +15,25 @@ export const metadata = pageMetadata(
     "The technology behind Market Wavegen programs: validation, AI-assisted qualification and campaign visibility, always supervised by people."
 );
 
-// Descriptions use the document's "Default if unconfirmed" wording until product owners confirm more.
-const tools = [
-    { id: "mantech-mark", name: "Mantech Mark", text: "Mantech Mark is our signal intelligence platform. It supports validation and prioritization." },
-    { id: "convrsai", name: "ConvrsAI", text: "ConvrsAI supports validation and AI-assisted qualification by email and voice, inside a process that people supervise." },
-    { id: "flip-signals", name: "Flip Signals", text: "Flip Signals is a related Market Wavegen brand that looks at public information to help understand the situations accounts are in." },
-];
+// Same order as technologyTools
+const visuals = [<RadarPanel key="0" />, <ConversationPanel key="1" labels={["Email", "Voice"]} />, <SearchPanel key="2" />, <ClickPanel key="3" />];
 
-// Same order as tools
-const visuals = [<RadarPanel key="0" />, <ConversationPanel key="1" labels={["Email", "Voice"]} />, <SearchPanel key="2" />];
+function ToolRows({ from, to }: { from: number; to: number }) {
+    return (
+        <Container className="flex flex-col gap-20 md:gap-32 py-16 md:py-24">
+            {technologyTools.slice(from, to).map((t, i) => (
+                <ZigZag key={t.id} index={from + i} id={t.id} visual={visuals[from + i]}>
+                    <div>
+                        <h2 className="text-3xl md:text-4xl font-bold text-ink leading-tight mb-3">{t.title}</h2>
+                        <p className="text-lg text-brand-cyan">{t.subtitle}</p>
+                    </div>
+                    <PointsCard label={t.label} items={t.items} />
+                    <Outcome label="You Get">{t.outcome}</Outcome>
+                </ZigZag>
+            ))}
+        </Container>
+    );
+}
 
 const responsible = [
     "AI supports validation and qualification. People review outcomes and handle judgement calls.",
@@ -50,22 +62,9 @@ export default function TechnologyPage() {
                 </div>
             </Band>
 
-            <Container className="flex flex-col gap-20 md:gap-32 py-16 md:py-24">
-                {tools.map((t, i) => (
-                    <ZigZag key={t.id} index={i} id={t.id} visual={visuals[i]}>
-                        <h2 className="text-3xl md:text-5xl font-bold text-ink">{t.name}</h2>
-                        <p className="text-lg md:text-xl text-ink/70 leading-relaxed">{t.text}</p>
-                    </ZigZag>
-                ))}
-                <ZigZag index={3} id="intentpulse" visual={<ClickPanel />}>
-                    <div className="flex flex-wrap items-center gap-4">
-                        <h2 className="text-3xl md:text-5xl font-bold text-ink">IntentPulse</h2>
-                        <span className="rounded-full bg-[#efef39] text-black text-sm font-semibold px-3 py-0.5">Preview</span>
-                    </div>
-                    <p className="text-lg text-ink/70 leading-relaxed">We are developing a way to connect email click reporting with landing-page activity and behavioral signals. The aim is clearer insight into how campaign recipients interact, reported with a confidence level rather than as fact.</p>
-                    <p className="glass rounded-2xl p-6 text-ink/80 leading-relaxed">This capability does not identify an individual or company from anonymous activity unless and until that is confirmed.</p>
-                </ZigZag>
-            </Container>
+            <ToolRows from={0} to={3} />
+            <FlipSignalsDetail />
+            <ToolRows from={3} to={4} />
 
             <Band glow="cyan">
                 <Heading className="mb-12 md:mb-16">How we <br className="hidden md:block" /><Accent tone="cool">use AI responsibly</Accent></Heading>

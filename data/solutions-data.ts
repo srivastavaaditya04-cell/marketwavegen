@@ -96,37 +96,43 @@ export const solutionsData = [
     },
     {
         id: "06",
-        title: "Hyper-Personalized Landing Pages",
-        subtitle: "Landing Pages That Change with the Buyer.",
+        title: "Hyper-Personalized Landing Pages & Verified Content Experiences",
+        subtitle: "Personalized Buyer Journeys That Adapt, Engage, and Verify Prospect Interest.",
         icon: Layout,
         details: {
             title: "Capabilities",
             items: [
-                "Dynamic heroes",
-                "Journey-aware modules",
-                "Proof blocks",
-                "Intent-triggered CTAs",
-                "Predictive personalization"
+                "Dynamic landing pages tailored by company, industry, role, and intent",
+                "Personalized headlines, messaging, proof points, and recommendations",
+                "Regional-language email personalization",
+                "OTP-based email verification to confirm genuine prospect interest",
+                "Secure content access after 5-digit OTP verification",
+                "Multi-asset views and download tracking",
+                "Landing page click tracking, engagement scoring, and lead prioritization",
+                "Intent-driven CTAs and journey-based personalization"
             ]
         },
-        outcome: "Faster conversions and richer lead context."
+        outcome: "Verified prospects, higher engagement, and actionable insights into buyer intent and content interactions."
     },
     {
         id: "07",
         title: "Hyper-Personalized Email Marketing",
-        subtitle: "Email That Reacts to Buyer Behavior.",
+        subtitle: "Emails Tailored to Every Prospect, Their Interests, and Language.",
         icon: Mail,
         details: {
             title: "Features",
             items: [
-                "Dynamic elements",
-                "Intent-triggered journeys",
-                "Modular design",
-                "Predictive send times",
-                "Accessible layouts"
+                "Dynamic content personalized by company, industry, role, and buyer intent",
+                "Personalized subject lines, messaging, and CTAs",
+                "Regional-language and localized email campaigns",
+                "Intent-triggered journeys based on prospect engagement",
+                "Industry-specific campaigns for webinars, events, and content offers",
+                "Modular email templates with dynamic content",
+                "Behavior-based follow-ups and nurturing sequences",
+                "Engagement tracking across clicks, responses, and conversions"
             ]
         },
-        outcome: "Higher opens, responses, and conversions."
+        outcome: "Higher engagement, meaningful conversations, and better conversions."
     }
 ];
 

@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { ArrowUpRight, Cookie, FileText, Lock, ShieldCheck, Users } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Cookie, FileText, Lock, ShieldCheck, Users } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Accent, Band, Closing, Heading, PageHero, PageShell, ZigZag } from "@/components/site/kit";
 import { Reveal } from "@/components/site/motion";
-import { GlobePanel, HubPanel, LiveIcon } from "@/components/site/visuals";
+import { ChecklistPanel, GlobePanel, HubPanel, LiveIcon } from "@/components/site/visuals";
+import { trust } from "@/data/suggestions-2412";
 import { pageMetadata } from "@/lib/page-metadata";
 
 export const metadata = pageMetadata(
@@ -12,8 +13,6 @@ export const metadata = pageMetadata(
     "Market Wavegen's data handling practices and responsible AI approach for global B2B campaigns."
 );
 
-// Not shown until confirmed (see the content document, Page 7): the certificate list, and the statements
-// on detail validation, consent records and opt-out requests.
 const policies = [
     { name: "Privacy Policy", icon: Lock, href: "/privacy-policy" },
     { name: "Cookie Policy", icon: Cookie, href: "/cookie-policy" },
@@ -24,18 +23,28 @@ const policies = [
 export default function TrustPage() {
     return (
         <PageShell>
-            <PageHero
-                title={<>Data handled with care and<br /><Accent>explained plainly.</Accent></>}
-                lead="Marketing leaders and procurement teams ask how buyer data is sourced, protected and used."
-                body="This page answers that directly."
-            />
+            <PageHero title={<>Data Handled with Care.<br /><Accent>Protected with Purpose.</Accent></>} lead={trust.lead} />
 
             <Container className="flex flex-col gap-20 md:gap-32 pb-12 md:pb-20">
-                <ZigZag index={0} visual={<GlobePanel labels={["Sourced", "Protected", "Used"]} />}>
-                    <h2 className="text-3xl md:text-5xl font-bold text-ink">Data <Accent tone="warm">practices</Accent></h2>
-                    <p className="text-lg md:text-xl text-ink/70 leading-relaxed">Regional requirements are mapped before a campaign launches. We do not provide legal advice, and clients should confirm requirements for their own business with counsel.</p>
+                <ZigZag index={0} visual={<ChecklistPanel labels={trust.security.items.map((x) => x.name)} />}>
+                    <h2 className="text-3xl md:text-5xl font-bold text-ink">Security &amp; <Accent tone="cool">Compliance</Accent></h2>
+                    <ul className="space-y-4">
+                        {trust.security.items.map((x) => (
+                            <li key={x.name} className="glass rounded-2xl p-5 md:p-6 text-lg text-ink/70 leading-relaxed"><strong className="text-ink">{x.name}:</strong> {x.text}</li>
+                        ))}
+                    </ul>
                 </ZigZag>
-                <ZigZag index={1} visual={<HubPanel icon={Users} labels={["Validation", "Qualification", "Review"]} />}>
+                <ZigZag index={1} visual={<GlobePanel labels={["Sourcing", "Processing", "Protection"]} />}>
+                    <h2 className="text-3xl md:text-5xl font-bold text-ink">Data <Accent tone="warm">Practices</Accent></h2>
+                    <ul className="glass rounded-2xl p-6 space-y-4">
+                        {trust.practices.items.map((x) => (
+                            <li key={x} className="flex gap-3 text-lg text-ink/80 leading-snug"><CheckCircle2 className="w-5 h-5 mt-1 shrink-0 text-brand-cyan" aria-hidden />{x}</li>
+                        ))}
+                    </ul>
+                    <p className="text-xl font-medium text-ink leading-relaxed">{trust.practices.close}</p>
+                    <p className="text-lg text-ink/70 leading-relaxed">{trust.practices.note}</p>
+                </ZigZag>
+                <ZigZag index={2} visual={<HubPanel icon={Users} labels={["Validation", "Qualification", "Review"]} />}>
                     <h2 className="text-3xl md:text-5xl font-bold text-ink">Responsible <Accent tone="cool">AI</Accent></h2>
                     <p className="text-lg md:text-xl text-ink/70 leading-relaxed">
                         AI supports validation and qualification. People review outcomes and handle judgement calls. We explain what each tool does when asked, in writing. See{" "}

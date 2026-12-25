@@ -124,6 +124,20 @@ export function Label({ children, tone = "plain", className, as: Tag = "h3" }: {
     return <Tag className={cn("text-xs font-bold uppercase tracking-widest mb-2", colour, className)}>{children}</Tag>;
 }
 
+/** Glass card with a label and ticked lines, for longer points. */
+export function PointsCard({ label, items }: { label: string; items: string[] }) {
+    return (
+        <div className="glass rounded-2xl p-6">
+            <Label className="mb-4">{label}</Label>
+            <ul className="space-y-3">
+                {items.map((item) => (
+                    <li key={item} className="flex gap-3 text-ink/80 leading-snug"><CheckCircle2 className="w-5 h-5 mt-0.5 shrink-0 text-brand-cyan" aria-hidden />{item}</li>
+                ))}
+            </ul>
+        </div>
+    );
+}
+
 /** Tick-marked result line. */
 export function Outcome({ label, children }: { label: string; children: React.ReactNode }) {
     return (

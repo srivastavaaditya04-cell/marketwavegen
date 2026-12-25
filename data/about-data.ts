@@ -109,7 +109,7 @@ export const aboutContent = {
                 image: "/images/office/certificates.png"
             },
             {
-                name: "ISO/IEC 27001:2013",
+                name: "ISO/IEC 27001:2022",
                 certNo: "SPC22I6953",
                 image: "/images/office/certificates.png"
             },
