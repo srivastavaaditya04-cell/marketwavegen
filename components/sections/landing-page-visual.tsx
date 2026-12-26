@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
-import { Lock, MousePointer2 } from "lucide-react";
+import { Check, FileText, Lock, MousePointer2 } from "lucide-react";
 import { useStages } from "@/components/site/motion";
 import { cn } from "@/lib/utils";
 
@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 const captions = [
     "Dynamic landing pages tailored by company, industry, role, and intent",
     "Personalized headlines, messaging, proof points, and recommendations",
-    "OTP-based email verification to confirm genuine prospect interest",
+    "Secure content access after 5-digit OTP verification",
     "Landing page clicks tracking, engagement scoring, and lead prioritization",
 ];
 const benefits = {
@@ -27,10 +27,17 @@ const code = [4, 8, 2, 6, 1];
 const photo = (name: string) => `/images/solutions/landing/${name}.webp`;
 
 const TICK = 1000;
-const TICKS = 5; // per stage
-const SCROLL = "-21em";
+const LENGTHS = [5, 5, 8, 5]; // ticks in each stage
+const STARTS = LENGTHS.map((_, i) => LENGTHS.slice(0, i).reduce((a, b) => a + b, 0));
+const TOTAL = LENGTHS.reduce((a, b) => a + b, 0);
+// How far the page has scrolled: to the proof points, then to the asset with its form
+const PROOF = "-21em";
+const ASSET = "-57em";
+const fields = [["Name", "John Smith"], ["Email", "john@acmesolutions.com"], ["Company Name", "Acme Solutions"]];
 // Where the editor's pointer rests at each tick of the first stage
 const POINTER = [["70%", "60%"], ["22%", "13%"], ["74%", "44%"], ["40%", "50%"], ["86%", "85%"]];
+// The visitor's pointer while they fill in the form, press Download, and open the asset
+const FORM_POINTER = [["58%", "22%"], ["62%", "30%"], ["74%", "61%"], ["74%", "61%"], ["66%", "76%"], ["66%", "76%"], ["76%", "86%"], ["76%", "86%"]];
 // Where visitors looked and clicked: left, top, size (em), strength
 const HEAT = [[15, 32, 9, 0.75], [30, 38, 11, 0.9], [45, 43, 8, 0.65], [22, 47, 9, 0.7], [36, 56, 7, 0.45], [80, 27, 9, 0.6], [90, 10, 6, 0.8], [40, 84, 7, 0.5], [62, 84, 6, 0.4], [86, 84, 10, 1], [84, 86, 6, 0.9]];
 
@@ -48,8 +55,11 @@ function Pick({ on, label, className }: { on: boolean; label: string; className?
 }
 
 export function LandingPageVisual() {
-    const { ref, stage: tick, running } = useStages(captions.length * TICKS, TICK, TICKS + 1);
-    const stage = Math.floor(tick / TICKS);
+    const { ref, stage: tick, running } = useStages(TOTAL, TICK, STARTS[1] + 1);
+    const stage = STARTS.findLastIndex((n) => tick >= n);
+    const beat = tick - STARTS[stage];
+    // The asset: 1 the form is filled in, 2 Download is pressed, 3 the code is asked for, 6 the code is right and the asset downloads
+    const form = stage === 2 ? beat : 0;
     // How many parts already carry the prospect's own version: company, industry, role, intent
     const step = stage === 0 ? tick : 4;
     const pick = (n: number) => stage === 0 && tick === n;
@@ -66,7 +76,7 @@ export function LandingPageVisual() {
                         </div>
 
                         <div className="relative flex-1 min-h-0 overflow-hidden">
-                            <motion.div animate={{ y: stage === 1 && tick > TICKS ? SCROLL : "0em" }} transition={{ duration: 1.8, ease: [0.45, 0, 0.2, 1] }}>
+                            <motion.div className="relative" animate={{ y: stage === 2 ? ASSET : stage === 1 && beat > 0 ? PROOF : "0em" }} transition={{ duration: 1.8, ease: [0.45, 0, 0.2, 1] }}>
                                 {/* Menu */}
                                 <div className="h-[3.8em] flex items-center justify-between px-[1.6em] bg-white">
                                     <span className="relative">
@@ -124,28 +134,50 @@ export function LandingPageVisual() {
                                         ))}
                                     </span>
                                 </div>
-                            </motion.div>
 
-                            {/* Email check with a 5-digit code */}
-                            <AnimatePresence>
-                                {stage === 2 && (
-                                    <motion.div key="otp" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }} className="absolute inset-0 z-30 bg-black/45 backdrop-blur-[2px] flex items-center justify-center">
-                                        <motion.div initial={{ y: 14 }} animate={{ y: 0 }} className="w-[25em] rounded-[0.5em] bg-white p-[2em] shadow-[0_2em_4em_-1em_rgba(0,0,0,0.5)]">
-                                            <span className="block text-[1.55em] font-bold tracking-[-0.02em]">5-digit OTP verification</span>
-                                            <span className="mt-[1.3em] flex justify-between">
-                                                {code.map((n, i) => (
-                                                    <span key={i} className="w-[3.6em] h-[4.2em] rounded-[0.3em] border border-[#9ca3af] flex items-center justify-center">
-                                                        <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9 + i * 0.32, duration: 0.05 }} className="text-[1.9em]">{n}</motion.span>
-                                                    </span>
-                                                ))}
+                                {/* The asset and its form. The code is only asked for once the visitor presses Download. */}
+                                <div className="absolute inset-x-0 top-[57em] h-[35.1em] bg-[#eef2f7] grid grid-cols-[16em_1fr] gap-[2em] items-center px-[1.8em]">
+                                    <span className="block">
+                                        <span className="relative block h-[21.5em] bg-white shadow-[0_1.4em_2.6em_-1em_rgba(15,23,42,0.5)] border-l-[0.35em] border-[#c4261d]">
+                                            <span className="relative block h-[11.5em]"><Image src={photo("cloud")} alt="" fill sizes="14rem" className="object-cover" /></span>
+                                            <span className="block p-[1.2em]">
+                                                <span className="block text-[0.9em] text-[#c4261d] font-bold">White paper</span>
+                                                <span className="block mt-[0.4em] text-[1.55em] font-bold leading-[1.15] tracking-[-0.02em]">Seamless Cloud Integration</span>
                                             </span>
-                                            <span className="relative mt-[1.3em] block h-[3.2em] rounded-[0.25em] bg-[#cbd5e1] overflow-hidden">
-                                                <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.8, duration: 0.3 }} className="absolute inset-0 bg-[#15803d] text-white font-bold flex items-center justify-center text-[1.1em]">Secure content access</motion.span>
+                                        </span>
+                                        <motion.span initial={false} animate={{ opacity: form >= 6 ? 1 : 0, y: form >= 6 ? 0 : 6 }} className="mt-[1em] flex items-center gap-[0.7em] bg-white rounded-[0.3em] p-[0.7em] shadow-sm">
+                                            <FileText className="w-[1.7em] h-[1.7em] text-[#c4261d]" strokeWidth={1.6} />
+                                            <span className="flex-1 h-[0.4em] rounded-full bg-[#e5e7eb] overflow-hidden"><motion.i initial={false} animate={{ scaleX: form >= 6 ? 1 : 0 }} transition={{ duration: form >= 6 ? 1.1 : 0, delay: form >= 6 ? 0.3 : 0 }} className="block h-full origin-left bg-[#15803d]" /></span>
+                                            <motion.i initial={false} animate={{ opacity: form >= 7 ? 1 : 0.15 }}><Check className="w-[1.4em] h-[1.4em] text-[#15803d]" strokeWidth={3} /></motion.i>
+                                        </motion.span>
+                                    </span>
+                                    <span className="block self-start mt-[2.2em] bg-white rounded-[0.4em] p-[1.5em] shadow-[0_1.4em_2.6em_-1.2em_rgba(15,23,42,0.4)]">
+                                        {fields.map(([label, value], i) => (
+                                            <span key={label} className="block mb-[0.9em]">
+                                                <span className="block text-[0.95em] font-medium mb-[0.35em]">{label} <span className="text-[#c4261d]">*</span></span>
+                                                <span className="h-[2.8em] rounded-[0.25em] border border-[#9ca3af] flex items-center px-[0.8em] overflow-hidden whitespace-nowrap">
+                                                    {form >= 1 && <motion.span initial={{ clipPath: "inset(0 100% 0 0)" }} animate={{ clipPath: "inset(0 0% 0 0)" }} transition={{ delay: i * 0.45, duration: 0.4, ease: "linear" }}>{value}</motion.span>}
+                                                </span>
                                             </span>
-                                        </motion.div>
-                                    </motion.div>
-                                )}
-                            </AnimatePresence>
+                                        ))}
+                                        {form < 3 ? (
+                                            <motion.span animate={{ scale: form === 2 ? [1, 1, 0.96, 1] : 1 }} transition={{ duration: 0.9 }} className="mt-[1.3em] h-[3.1em] rounded-[0.25em] bg-[#c4261d] text-white font-bold flex items-center justify-center"><span className="text-[1.1em]">Download</span></motion.span>
+                                        ) : (
+                                            <motion.span {...fade} className="block mt-[1.3em]">
+                                                <span className="block text-[1.05em] font-bold">5-digit OTP verification</span>
+                                                <span className="mt-[0.6em] flex gap-[0.6em]">
+                                                    {code.map((n, i) => (
+                                                        <span key={i} className={cn("flex-1 h-[3.2em] rounded-[0.25em] border flex items-center justify-center transition-colors", form >= 6 ? "border-[#15803d]" : "border-[#9ca3af]")}>
+                                                            <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 + i * 0.3, duration: 0.05 }} className="text-[1.5em]">{n}</motion.span>
+                                                        </span>
+                                                    ))}
+                                                </span>
+                                                <span className={cn("mt-[0.9em] h-[3em] rounded-[0.25em] text-white font-bold flex items-center justify-center transition-colors duration-300", form >= 6 ? "bg-[#15803d]" : "bg-[#94a3b8]")}><span className="text-[1.05em]">Secure content access</span></span>
+                                            </motion.span>
+                                        )}
+                                    </span>
+                                </div>
+                            </motion.div>
 
                             {/* Heatmap of the visitor's activity, and the score it adds up to */}
                             <AnimatePresence>
@@ -173,10 +205,10 @@ export function LandingPageVisual() {
                             </AnimatePresence>
 
                             {/* Pointer: the page editor first, the visitor's click last */}
-                            {running && (stage === 0 || stage === 3) && (
+                            {running && stage !== 1 && (
                                 <motion.span
                                     initial={false}
-                                    animate={stage === 0 ? { left: POINTER[tick][0], top: POINTER[tick][1] } : { left: "85%", top: "87%" }}
+                                    animate={stage === 0 ? { left: POINTER[tick][0], top: POINTER[tick][1] } : stage === 2 ? { left: FORM_POINTER[beat][0], top: FORM_POINTER[beat][1] } : { left: "85%", top: "87%" }}
                                     transition={{ duration: 0.55, ease: "easeInOut" }}
                                     className="absolute z-40"
                                 ><MousePointer2 className="w-[1.9em] h-[1.9em] fill-black text-white drop-shadow" strokeWidth={1.6} /></motion.span>
@@ -190,7 +222,7 @@ export function LandingPageVisual() {
                             {captions.map((c, i) => (
                                 <span key={c} className="h-[2px] bg-ink/15 overflow-hidden">
                                     {i < stage && <i className="block h-full bg-ink/70" />}
-                                    {i === stage && <motion.i key={String(running)} initial={{ scaleX: running ? 0 : 1 }} animate={{ scaleX: 1 }} transition={{ duration: (TICKS * TICK) / 1000, ease: "linear" }} className="block h-full origin-left bg-ink/70" />}
+                                    {i === stage && <motion.i key={String(running)} initial={{ scaleX: running ? 0 : 1 }} animate={{ scaleX: 1 }} transition={{ duration: (LENGTHS[i] * TICK) / 1000, ease: "linear" }} className="block h-full origin-left bg-ink/70" />}
                                 </span>
                             ))}
                         </div>
