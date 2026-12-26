@@ -1,11 +1,10 @@
 import { Fragment } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { PhoneCall } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Accent, Closing, CtaLink, Label, Outcome, PageHero, PageShell, PointsCard, ZigZag } from "@/components/site/kit";
-import { Reveal } from "@/components/site/motion";
 import { BarsPanel, ChecklistPanel, DocumentsPanel, FlowPanel, GlobePanel, PeoplePanel } from "@/components/site/visuals";
+import { LandingPageStory } from "@/components/sections/landing-page-story";
 import { DataVisual, EmailVisual, LPVisual, MantechVisual } from "@/components/sections/solution-visuals";
 import { serviceItems } from "@/data/services-content";
 import { solutionItems } from "@/data/solutions-content";
@@ -38,12 +37,6 @@ const kept = [
     { id: "06", visual: <LPVisual /> },
     { id: "07", visual: <EmailVisual /> },
 ].map((k) => ({ ...solutionsData.find((s) => s.id === k.id)!, ...k, note: k.note }));
-
-// Pictures supplied in "2412 suggestion.docx". The alternative text is each picture's own heading.
-const landingPictures = [
-    { src: "/images/solutions/before-vs-after.png", width: 1016, height: 1426, alt: "Before vs After: From Generic to Hyper-Personalized Landing Pages" },
-    { src: "/images/solutions/static-vs-dynamic.png", width: 972, height: 1032, alt: "Before: Static Landing Page. After: Hyper-Personalized Dynamic Landing Pages" },
-];
 
 export default function SolutionsPage() {
     return (
@@ -113,17 +106,7 @@ export default function SolutionsPage() {
                         )}
                         <Outcome label="You Get">{s.outcome}</Outcome>
                     </ZigZag>
-                    {s.id === "06" && (
-                        <div className="grid md:grid-cols-2 gap-8 lg:gap-12 items-start max-w-5xl mx-auto w-full">
-                            {landingPictures.map((p) => (
-                                <Reveal key={p.src} from="scale">
-                                    <a href={p.src} target="_blank" rel="noopener" className="glass glass-hover block rounded-3xl p-3 md:p-4 transition-all duration-500">
-                                        <Image src={p.src} alt={p.alt} width={p.width} height={p.height} sizes="(min-width: 768px) 30rem, 100vw" className="w-full h-auto rounded-2xl" />
-                                    </a>
-                                </Reveal>
-                            ))}
-                        </div>
-                    )}
+                    {s.id === "06" && <LandingPageStory />}
                     </Fragment>
                 ))}
             </Container>

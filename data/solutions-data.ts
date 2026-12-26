@@ -104,11 +104,11 @@ export const solutionsData = [
             items: [
                 "Dynamic landing pages tailored by company, industry, role, and intent",
                 "Personalized headlines, messaging, proof points, and recommendations",
-                "Regional-language email personalization",
+                "Regional-language landing page personalization",
                 "OTP-based email verification to confirm genuine prospect interest",
                 "Secure content access after 5-digit OTP verification",
                 "Multi-asset views and download tracking",
-                "Landing page click tracking, engagement scoring, and lead prioritization",
+                "Landing page clicks tracking, engagement scoring, and lead prioritization",
                 "Intent-driven CTAs and journey-based personalization"
             ]
         },

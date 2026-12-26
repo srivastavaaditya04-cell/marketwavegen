@@ -162,12 +162,10 @@ export default function Home() {
             {/* 5. Technology and intelligence: ConvrsAI first, then IntentPulse and Mantech Mark */}
             <Band glow="cyan">
                 <Heading className="mb-8 [&_h2]:md:text-5xl">Technology that supports the work. <Accent tone="cool">People stay accountable for it.</Accent></Heading>
-                <Reveal><p className="max-w-3xl text-lg md:text-xl text-ink/65 leading-relaxed mb-12 md:mb-16">
-                    Mantech Mark, our signal intelligence platform, supports validation and prioritization. ConvrsAI supports validation and AI-assisted email and voice qualification. Both operate inside processes that people supervise.
-                </p></Reveal>
-                <Reveal className="mb-8 md:mb-10">
-                    <h3 className="text-2xl md:text-3xl font-bold mb-3">Three tools behind every campaign</h3>
-                    <p className="max-w-3xl text-lg text-ink/65 leading-relaxed">Use them as part of a Market Wavegen programme, from finding the account to handing over the lead.</p>
+                {/* Same lines as the Technology page, so both pages match (document of 26 Dec 2026) */}
+                <Reveal className="mb-12 md:mb-16">
+                    <p className="max-w-4xl text-xl md:text-2xl font-light text-ink/90 border-l-4 border-[#efef39] pl-4 italic mb-6">We use technology to validate data, support qualification and make campaigns easier to see.</p>
+                    <p className="text-lg text-ink/65 max-w-3xl leading-relaxed">Judgement, conversation and review stay with people.</p>
                 </Reveal>
                 <Reveal>
                     <Link href="/convrs-ai" className="group grid lg:grid-cols-2 items-center gap-8 lg:gap-12 rounded-[32px] md:rounded-[40px] border panel-tech p-6 md:p-12 mb-6 md:mb-8">
@@ -257,7 +255,7 @@ export default function Home() {
                 </Reveal>
             </Band>
 
-            {/* IBM result, from the document of 24 Dec 2026 */}
+            {/* Sample data request, from the document of 24 Dec 2026 */}
             <HomeProof />
 
             <TrustedBrands />
