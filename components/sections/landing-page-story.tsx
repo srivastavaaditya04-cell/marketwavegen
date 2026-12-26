@@ -1,10 +1,9 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 import { BarChart3, ChevronRight, ClipboardCheck, Database, Puzzle, Rocket, Target, User, type LucideIcon } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
 import { Label } from "@/components/site/kit";
-import { Reveal } from "@/components/site/motion";
+import { Reveal, useStages } from "@/components/site/motion";
 import { LiveIcon, type Move } from "@/components/site/visuals";
 import { cn } from "@/lib/utils";
 
@@ -120,25 +119,7 @@ function Points({ label, items }: { label: string; items: Item[] }) {
 }
 
 export function LandingPageStory() {
-    const ref = useRef<HTMLDivElement>(null);
-    const seen = useInView(ref, { amount: 0.2 });
-    const [still, setStill] = useState(true);
-    const [active, setActive] = useState(0);
-    const running = seen && !still;
-
-    useEffect(() => {
-        const q = window.matchMedia("(prefers-reduced-motion: reduce)");
-        const read = () => setStill(q.matches);
-        read();
-        q.addEventListener("change", read);
-        return () => q.removeEventListener("change", read);
-    }, []);
-
-    useEffect(() => {
-        if (!running) return;
-        const t = setInterval(() => setActive((a) => (a + 1) % after.length), 2600);
-        return () => clearInterval(t);
-    }, [running]);
+    const { ref, stage: active, running } = useStages(after.length, 2600);
 
     return (
         <div ref={ref} className="w-full space-y-6 md:space-y-8">

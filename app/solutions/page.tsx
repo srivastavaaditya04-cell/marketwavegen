@@ -5,7 +5,8 @@ import { Container } from "@/components/ui/container";
 import { Accent, Closing, CtaLink, Label, Outcome, PageHero, PageShell, PointsCard, ZigZag } from "@/components/site/kit";
 import { BarsPanel, ChecklistPanel, DocumentsPanel, FlowPanel, GlobePanel, PeoplePanel } from "@/components/site/visuals";
 import { LandingPageStory } from "@/components/sections/landing-page-story";
-import { DataVisual, EmailVisual, LPVisual, MantechVisual } from "@/components/sections/solution-visuals";
+import { LandingPageVisual } from "@/components/sections/landing-page-visual";
+import { DataVisual, EmailVisual, MantechVisual } from "@/components/sections/solution-visuals";
 import { serviceItems } from "@/data/services-content";
 import { solutionItems } from "@/data/solutions-content";
 import { figuresSource, solutionsData } from "@/data/solutions-data";
@@ -34,9 +35,9 @@ const visuals = [
 const kept = [
     { id: "01", visual: <DataVisual /> },
     { id: "04", visual: <MantechVisual />, note: figuresSource },
-    { id: "06", visual: <LPVisual /> },
+    { id: "06", visual: <LandingPageVisual />, ownHeight: true },
     { id: "07", visual: <EmailVisual /> },
-].map((k) => ({ ...solutionsData.find((s) => s.id === k.id)!, ...k, note: k.note }));
+].map((k) => ({ ...solutionsData.find((s) => s.id === k.id)!, ...k, note: k.note, ownHeight: k.ownHeight }));
 
 export default function SolutionsPage() {
     return (
@@ -88,7 +89,7 @@ export default function SolutionsPage() {
                 ))}
                 {kept.map((s, i) => (
                     <Fragment key={s.id}>
-                    <ZigZag index={solutionItems.length + i} visual={s.visual}>
+                    <ZigZag index={solutionItems.length + i} visual={s.visual} ownHeight={s.ownHeight}>
                         <div>
                             <h2 className="text-3xl md:text-4xl font-bold text-ink leading-tight mb-3">{s.title}</h2>
                             <p className="text-lg text-brand-cyan">{s.subtitle}</p>

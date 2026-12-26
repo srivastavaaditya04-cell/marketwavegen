@@ -1,6 +1,6 @@
 "use client";
 
-import { MotionConfig, motion } from "framer-motion";
+import { MotionConfig, motion, useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -138,4 +138,29 @@ export function GrowBar({ value, className, delay = 0 }: { value: number; classN
             />
         </MotionConfig>
     );
+}
+
+/** Steps through a picture's stages in a loop, only while it is on screen. Visitors who ask for reduced motion see the resting stage. */
+export function useStages(count: number, ms: number, rest = 0) {
+    const ref = useRef<HTMLDivElement>(null);
+    const seen = useInView(ref, { amount: 0.2 });
+    const [still, setStill] = useState(true);
+    const [stage, setStage] = useState(0);
+    const running = seen && !still;
+
+    useEffect(() => {
+        const q = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const read = () => { setStill(q.matches); if (q.matches) setStage(rest); };
+        read();
+        q.addEventListener("change", read);
+        return () => q.removeEventListener("change", read);
+    }, [rest]);
+
+    useEffect(() => {
+        if (!running) return;
+        const t = setInterval(() => setStage((n) => (n + 1) % count), ms);
+        return () => clearInterval(t);
+    }, [running, count, ms]);
+
+    return { ref, stage, running };
 }

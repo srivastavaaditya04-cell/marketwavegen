@@ -103,7 +103,7 @@ export function Heading({ children, className, caps = true }: { children: React.
 }
 
 /** Numbered row from the original Solutions page: text on one side, moving panel on the other, sides swapping each row. */
-export function ZigZag({ index, id, visual, children }: { index: number; id?: string; visual: React.ReactNode; children: React.ReactNode }) {
+export function ZigZag({ index, id, visual, ownHeight, children }: { index: number; id?: string; visual: React.ReactNode; ownHeight?: boolean; children: React.ReactNode }) {
     const even = index % 2 === 0;
     return (
         <section id={id} className={cn("scroll-mt-28 flex flex-col md:flex-row items-center gap-10 md:gap-12 lg:gap-20", !even && "md:flex-row-reverse")}>
@@ -114,7 +114,7 @@ export function ZigZag({ index, id, visual, children }: { index: number; id?: st
                 </div>
                 {children}
             </Reveal>
-            <Reveal from="scale" delay={0.2} className="flex-1 min-w-0 w-full aspect-[4/3] max-w-lg">{visual}</Reveal>
+            <Reveal from="scale" delay={0.2} className={cn("flex-1 min-w-0 w-full max-w-lg", !ownHeight && "aspect-[4/3]")}>{visual}</Reveal>
         </section>
     );
 }

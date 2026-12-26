@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Check, Mail, Globe, Activity, ArrowRight, Layout, Zap, User, FileText, BarChart3, ShieldCheck } from "lucide-react";
+import { Check, Mail, Globe, Activity, ArrowRight, Zap, User, FileText, BarChart3, ShieldCheck } from "lucide-react";
 
 // --- 01. Data Empowerment Visual ---
 export const DataVisual = () => (
@@ -148,32 +148,6 @@ export const EngineVisual = () => (
                     )}
                 </div>
             ))}
-        </div>
-    </div>
-);
-
-// --- 06. Landing Page Visual ---
-export const LPVisual = () => (
-    <div className="relative w-full h-full p-8 flex items-center justify-center">
-        <div className="w-full aspect-video bg-ink/5 border border-ink/10 rounded-lg overflow-hidden flex flex-col shadow-2xl">
-            <div className="h-6 bg-ink/10 border-b border-ink/5 flex items-center px-2 gap-1">
-                <div className="w-2 h-2 rounded-full bg-red-500/50" />
-                <div className="w-2 h-2 rounded-full bg-yellow-500/50" />
-                <div className="w-2 h-2 rounded-full bg-green-500/50" />
-            </div>
-            <div className="p-4 grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                    <motion.div
-                        animate={{ opacity: [0.5, 1, 0.5] }}
-                        transition={{ duration: 2, repeat: Infinity }}
-                        className="h-4 w-3/4 bg-ink/20 rounded-md"
-                    />
-                    <div className="h-24 bg-[#0158e6]/10 rounded-md border border-[#0158e6]/20" />
-                </div>
-                <div className="flex items-center justify-center">
-                    <Layout className="w-12 h-12 text-ink/20" />
-                </div>
-            </div>
         </div>
     </div>
 );
