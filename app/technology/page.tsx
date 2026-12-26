@@ -45,7 +45,7 @@ export default function TechnologyPage() {
     return (
         <PageShell>
             <PageHero
-                title={<>Technology that supports the work.<br /><Accent>People stay accountable for it.</Accent></>}
+                title={<>Technology That Powers Demand Generation.<br /><Accent>People Stay Accountable.</Accent></>}
                 lead="We use technology to validate data, support qualification and make campaigns easier to see."
                 body="Judgement, conversation and review stay with people."
             >
