@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, BadgeCheck, Crosshair, Eye, FileText, Layers, Megaphone, PhoneCall, Radar, ShieldCheck, Target, Users } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BadgeCheck, Crosshair, Eye, FileText, Layers, Megaphone, PhoneCall, ShieldCheck, Target, Users } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { BackgroundBeams } from "@/components/ui/background-beams";
 import { Accent, Band, CtaLink, FaqBand, Heading, TextLink } from "@/components/site/kit";
 import { CycleSteps, Reveal } from "@/components/site/motion";
-import { AdaptPanel, BarsPanel, ChecklistPanel, ConversationPanel, HubPanel, LiveIcon, PeoplePanel, type Move } from "@/components/site/visuals";
+import { AdaptPanel, BarsPanel, ChecklistPanel, ClickPanel, ConversationPanel, HubPanel, LiveIcon, PeoplePanel, RadarPanel, SearchPanel, type Move } from "@/components/site/visuals";
 import { MarketGlobe } from "@/components/site/market-globe";
 import { CampaignForm } from "@/components/site/campaign-form";
 import { AiOrchestration } from "@/components/sections/ai-orchestration";
@@ -38,6 +38,13 @@ const differences = [
     { title: "Qualified by people, assisted by technology.", text: "Technology prioritizes and validates at scale. People hold the conversations that confirm interest, context and timing. Neither is asked to do the other's job.", icon: Users },
     { title: "Visible performance.", text: "Each program starts with agreed definitions and quality checks and continues with regular reporting. You see what was delivered and how it was qualified.", icon: Eye },
     { title: "Built around your audience.", text: "We start from your buyers: their industries, functions, seniority and regions. A generic database pull is not a starting point.", icon: Target },
+];
+
+const technology = [
+    { name: "Mantech Mark™", role: "Signal Intelligence", text: "Tracks 32M+ daily signals across industries and geographies to identify market activity, technology adoption, and potential buying opportunities.", href: "/technology#mantech-mark", visual: <RadarPanel /> },
+    { name: "Flip Signals", role: "Buyer Intent Intelligence", text: "Decodes real buyer conversations across forums, reviews, job postings, and social platforms to uncover challenges, sentiment, and validated buying intent.", href: "/technology#flip-signals", visual: <SearchPanel /> },
+    { name: "ConvrsAI", role: "Lead Validation & AI Qualification", text: "Validates company and contact details, then uses AI-powered voice qualification to assess prospect interest, buying intent, and readiness.", href: "/convrs-ai", visual: <ConversationPanel labels={["Email", "Voice"]} /> },
+    { name: "IntentPulse", role: "Campaign Engagement Intelligence", text: "Connects email clicks with landing-page activity to reveal engagement patterns, content interactions, and confidence-based visitor insights.", href: "/intentpulse", visual: <ClickPanel /> },
 ];
 
 const quality = [
@@ -159,38 +166,25 @@ export default function Home() {
                 </div>
             </Band>
 
-            {/* 5. Technology and intelligence: ConvrsAI first, then IntentPulse and Mantech Mark */}
+            {/* 5. Technology and intelligence: text from the document of 26 Dec 2026 */}
             <Band glow="cyan">
-                <Heading className="mb-8 [&_h2]:md:text-5xl">Technology that supports the work. <Accent tone="cool">People stay accountable for it.</Accent></Heading>
-                {/* Same lines as the Technology page, so both pages match (document of 26 Dec 2026) */}
+                <Heading className="mb-8 [&_h2]:md:text-5xl">Technology That Powers Demand Generation. <Accent tone="cool">People Stay Accountable.</Accent></Heading>
                 <Reveal className="mb-12 md:mb-16">
-                    <p className="max-w-4xl text-xl md:text-2xl font-light text-ink/90 border-l-4 border-[#efef39] pl-4 italic mb-6">We use technology to validate data, support qualification and make campaigns easier to see.</p>
-                    <p className="text-lg text-ink/65 max-w-3xl leading-relaxed">Judgement, conversation and review stay with people.</p>
-                </Reveal>
-                <Reveal>
-                    <Link href="/convrs-ai" className="group grid lg:grid-cols-2 items-center gap-8 lg:gap-12 rounded-[32px] md:rounded-[40px] border panel-tech p-6 md:p-12 mb-6 md:mb-8">
-                        <div>
-                            <h3 className="text-4xl md:text-6xl font-bold tracking-tighter mb-5">Convrs<span className="text-brand-cyan">AI</span></h3>
-                            <p className="text-lg md:text-2xl text-ink/80 leading-relaxed font-light">Checks every lead by research, email and an AI voice call, before your sales team spends time on it.</p>
-                            <p className="mt-5 text-base md:text-lg text-ink/65 leading-relaxed">Your team gets the call summary, the interest level and any objections.</p>
-                        </div>
-                        <div className="aspect-[4/3]"><ConversationPanel labels={["Email", "Voice"]} /></div>
-                    </Link>
+                    <p className="max-w-4xl text-xl md:text-2xl font-light text-ink/90 border-l-4 border-[#efef39] pl-4 italic mb-6">We combine market intelligence, buyer intent signals, lead validation, and campaign engagement insights to make demand generation more targeted, measurable, and informed.</p>
+                    <p className="text-lg text-ink/65 max-w-3xl leading-relaxed">Technology supports research, validation, prioritization, and qualification. People remain responsible for conversations, decisions, and review.</p>
                 </Reveal>
                 <div className="grid md:grid-cols-2 gap-6 md:gap-8">
-                    <Reveal className="h-full"><Link href="/intentpulse" className="block group glass glass-hover h-full rounded-[32px] md:rounded-[40px] p-8 md:p-10 transition-all duration-500">
-                        <LiveIcon icon={Eye} tone="yellow" move="look" className="mb-8" />
-                        <h3 className="text-2xl md:text-3xl font-bold mb-3">IntentPulse</h3>
-                        <p className="text-lg text-ink/65 font-light">Shows who clicked your campaign email and what they did on the landing page.</p>
-                        <p className="mt-4 text-base text-ink/65 leading-relaxed">Scroll depth, clicks, time on page and a Hot, Warm or Cold score.</p>
-                    </Link></Reveal>
-                    <Reveal delay={0.1} className="h-full"><div className="group glass glass-hover h-full rounded-[32px] md:rounded-[40px] p-8 md:p-10 transition-all duration-500">
-                        <LiveIcon icon={Radar} move="spin" className="mb-8" />
-                        <h3 className="text-2xl md:text-3xl font-bold mb-3">Mantech Mark™</h3>
-                        <p className="text-lg text-ink/65 font-light">Reads 32 million buyer signals a day to find companies that are researching, comparing or close to renewal. It decides who we contact, and when.</p>
-                    </div></Reveal>
+                    {technology.map((t, i) => (
+                        <Reveal key={t.name} delay={(i % 2) * 0.1} className="h-full">
+                            <Link href={t.href} className="group glass glass-hover flex flex-col h-full rounded-[32px] md:rounded-[40px] p-6 md:p-10 transition-all duration-500">
+                                <div className="aspect-[4/3] mb-8">{t.visual}</div>
+                                <h3 className="text-2xl md:text-3xl font-bold leading-tight mb-4">{t.name} – <span className="text-brand-cyan">{t.role}</span></h3>
+                                <p className="text-lg text-ink/65 font-light leading-relaxed">{t.text}</p>
+                            </Link>
+                        </Reveal>
+                    ))}
                 </div>
-                <div className="mt-10"><TextLink href="/technology">Explore our technology</TextLink></div>
+                <div className="mt-10"><TextLink href="/technology">Explore Our Technology</TextLink></div>
             </Band>
 
             {/* Sections kept from the original home page (feedback of 23 Dec 2026) */}
